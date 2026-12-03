@@ -74,7 +74,7 @@ Item **(blokir)** menunggu keputusan di `PRD.md` §11.
 
 ## Fase 6 — UI, Audio, Aksesibilitas (M3)
 
-- [ ] T6.1 Muat font self-host (Fraunces/Instrument Serif, Inter Tight, JetBrains Mono) — 1 jam
+- [x] T6.1 Muat font self-host (Fraunces/Instrument Serif, Inter Tight, JetBrains Mono) — 1 jam
 - [ ] T6.2 HUD skala lengkap: angka, ekuivalen manusia, batang logaritmik — 3 jam
 - [ ] T6.3 Progress rail klik-lompat, scroll-jump helper — 2 jam
 - [ ] T6.4 Title card dunia dan panel dunia dengan garis penghubung — 4 jam
