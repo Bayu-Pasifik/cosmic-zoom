@@ -1,0 +1,33 @@
+# Prompt ComfyUI
+
+Model: Z-Image Turbo (`z_image_turbo_bf16.safetensors`) + `qwen_3_4b_fp8_mixed` (CLIP, type `lumina2`) + `ae.safetensors`.
+Workflow: `comfy/workflows/zimage-txt2img.json` (disalin dari Portal Journey). Jalankan: `node comfy/run.mjs <prefix> <seed> <lebar> <tinggi> "<prompt>"`.
+Setelan: 8 langkah, cfg 1, `res_multistep` / `simple`, shift 3. Tidak ada LoRA gaya; konsistensi lewat awalan.
+
+## Awalan gaya
+
+`photorealistic astronomy photograph, NASA and ESA telescope imagery style, deep black space, high dynamic range, natural colors, sharp detail, subtle film grain, not stylized, not illustration,`
+
+## Rencana prompt (belum dijalankan)
+
+| Prefix | Ukuran | Prompt (setelah awalan) |
+|--------|--------|-------------------------|
+Tekstur planet utama **tidak** dibuat dari prompt: dasarnya peta NASA domain publik (lihat PRD §8). Prompt di bawah hanya untuk pelengkap (awan, variasi, benda tanpa data).
+
+| tex-clouds | 2048×1024 | equirectangular cloud layer map of an earth-like planet, white clouds on pure black background, realistic weather systems, no land |
+| tex-ice-giant | 2048×1024 | equirectangular texture map of an ice giant, subtle pale blue banding, soft haze, photorealistic, flat lighting |
+| tex-sun-detail | 2048×1024 | equirectangular texture map of the sun photosphere, realistic granulation, dark sunspots, flat emissive look |
+| gal-spiral | 512×512 | a face-on spiral galaxy centered on pure black background, glowing yellow core, blue arms, dust lanes, nothing else |
+| gal-elliptical | 512×512 | an elliptical galaxy centered on pure black background, smooth warm glow, no stars around |
+| gal-irregular | 512×512 | an irregular dwarf galaxy centered on pure black background, clumpy blue star forming regions |
+| neb-atlas | 1024×1024 | four separate soft nebula clouds in a 2x2 grid, each on pure black background, faint colors |
+| cmb-map | 2048×1024 | cosmic microwave background anisotropy map, mottled warm orange and cool blue speckles, equirectangular |
+| concept-w0..w4 | 1344×768 | concept art per world (lihat DESIGN §5) |
+
+## Log
+
+| Tanggal | Prefix | Seed | Ukuran | Prompt |
+|---------|--------|------|--------|--------|
+| — | — | — | — | belum ada generasi |
+
+Catatan: model tidak menghasilkan alpha. Sprite dibuat di latar hitam murni dan dirender dengan additive blending.

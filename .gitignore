@@ -1,0 +1,14 @@
+node_modules
+dist
+.env
+.env.*
+*.log
+.DS_Store
+*.tmp
+*.tsbuildinfo
+blender/*.blend1
+blender/*.blend2
+blender/export/
+comfy/output/
+comfy/models/
+data/raw/
