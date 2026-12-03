@@ -26,15 +26,21 @@ export function NestedWorld({ index, children }: { index: number; children: Reac
     }
     g.scale.setScalar(sc)
     g.position.set(-entry[0] * sc, -entry[1] * sc, -entry[2] * sc)
-    if (Math.abs(fade - lastFade.current) > 0.002) {
-      lastFade.current = fade
+    const f = fade > 0.999 ? 1 : fade
+    if (Math.abs(f - lastFade.current) > 0.002 || (f === 1) !== (lastFade.current === 1)) {
+      lastFade.current = f
       g.traverse((o) => {
         const m = (o as Mesh).material as Material | Material[] | undefined
         if (!m) return
         for (const mat of Array.isArray(m) ? m : [m]) {
           const base = (mat.userData.baseOpacity ??= mat.opacity)
-          mat.transparent = true
-          mat.opacity = base * fade
+          const baseT = (mat.userData.baseTransparent ??= mat.transparent)
+          const t = baseT || f < 1 // material buram tetap buram saat dunia penuh (hemat sorting)
+          if (mat.transparent !== t) {
+            mat.transparent = t
+            mat.needsUpdate = true
+          }
+          mat.opacity = base * f
         }
       })
     }

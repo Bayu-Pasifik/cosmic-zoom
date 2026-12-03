@@ -6,10 +6,8 @@ import { TEX } from '../../lib/assets'
 import { Atmosphere } from './Atmosphere'
 import { useSolarGeometry } from './useBodies'
 
-const SUN = new Vector3(5, 1.5, 3)
-
 /** Bumi fotorealistik: PBR (albedo, normal, roughness), lampu kota di sisi malam, awan, atmosfer. radius = skala lokal. */
-export function Earth({ radius = 1, spin = 0.02 }: { radius?: number; spin?: number }) {
+export function Earth({ radius = 1, sun }: { radius?: number; sun: Vector3 }) {
   const geo = useSolarGeometry()
   const [day, night, normal, rough, clouds] = useTexture([TEX('earth-day'), TEX('earth-night'), TEX('earth-normal'), TEX('earth-rough'), TEX('earth-clouds')])
   day.colorSpace = SRGBColorSpace
@@ -28,12 +26,11 @@ export function Earth({ radius = 1, spin = 0.02 }: { radius?: number; spin?: num
     return m
   }, [day, normal, rough, night, sunView])
 
-  useFrame(({ camera }) => sunView.copy(SUN).transformDirection(camera.matrixWorldInverse))
+  useFrame(({ camera }) => sunView.copy(sun).transformDirection(camera.matrixWorldInverse))
 
   const lods = useMemo(() => [0, 1, 2].map((i) => geo.sphere[i]), [geo])
   return (
     <group scale={radius}>
-      <directionalLight position={SUN.toArray()} intensity={3.2} />
       <group rotation={[0.41, 0, 0]}>
         <Detailed distances={[0, 8 * radius, 40 * radius]}>
           {lods.map((g, i) => (
@@ -44,9 +41,8 @@ export function Earth({ radius = 1, spin = 0.02 }: { radius?: number; spin?: num
           <sphereGeometry args={[1, 128, 96]} />
           <meshStandardMaterial color="white" alphaMap={clouds} transparent depthWrite={false} roughness={1} opacity={0.8} />
         </mesh>
-        <Atmosphere sun={SUN} radius={1.03} />
+        <Atmosphere sun={sun} radius={1.03} />
       </group>
-      {spin === 0 ? null : null}
     </group>
   )
 }

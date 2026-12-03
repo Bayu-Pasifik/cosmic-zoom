@@ -1,9 +1,19 @@
 import { useFrame } from '@react-three/fiber'
-import { scaleState } from '../lib/scale'
+import { Vector3 } from 'three'
+import { scaleState, smooth } from '../lib/scale'
+import { EARTH, earthPos, sunDirFrom, planetPos } from '../lib/solar'
 import { useCosmos } from '../store/useCosmos'
 import { input } from '../lib/input'
 
 const ELEV = 0.35
+const UP = new Vector3(0, 1, 0)
+const ep = earthPos()
+const sunDir = sunDirFrom(planetPos(EARTH.orbit, EARTH.angle))
+const tangent = new Vector3().crossVectors(UP, sunDir).normalize()
+/** Kamera hero: dekat Bumi, sisi yang diterangi Matahari terlihat, miring. */
+const heroCam = ep.clone().add(sunDir.clone().multiplyScalar(4.5)).add(tangent.clone().multiplyScalar(5.2)).add(new Vector3(0, 1.6, 0))
+const tmpPos = new Vector3()
+const tmpLook = new Vector3()
 
 /** Kamera mengorbit titik entri dengan jarak dari `scaleState.dist`; azimut bergeser pelan mengikuti progress. */
 export function CameraRig() {
@@ -12,8 +22,17 @@ export function CameraRig() {
     const az = p * Math.PI * 1.2 + input.pointerX * 0.15
     const el = ELEV + input.pointerY * 0.08
     const d = scaleState.dist
-    camera.position.set(Math.sin(az) * Math.cos(el) * d, Math.sin(el) * d, Math.cos(az) * Math.cos(el) * d)
-    camera.lookAt(0, 0, 0)
+    tmpPos.set(Math.sin(az) * Math.cos(el) * d, Math.sin(el) * d, Math.cos(az) * Math.cos(el) * d)
+    tmpLook.set(0, 0, 0)
+    const loc = scaleState.loc
+    if (loc.world === 0 && loc.phase === 'dwell') {
+      // hero: mulai dekat Bumi, lalu menjauh dan beralih mengorbit Matahari
+      const b = smooth(0, 0.5, loc.t)
+      tmpPos.lerpVectors(heroCam, tmpPos, b)
+      tmpLook.lerpVectors(ep, tmpLook, b)
+    }
+    camera.position.copy(tmpPos)
+    camera.lookAt(tmpLook)
   })
   return null
 }
