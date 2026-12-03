@@ -13,6 +13,7 @@ const sunDir = sunDirFrom(planetPos(EARTH.orbit, EARTH.angle))
 const tangent = new Vector3().crossVectors(UP, sunDir).normalize()
 /** Kamera hero: dekat Bumi, sisi yang diterangi Matahari terlihat, miring. */
 const heroCam = ep.clone().add(sunDir.clone().multiplyScalar(4.5)).add(tangent.clone().multiplyScalar(5.2)).add(new Vector3(0, 1.6, 0))
+const heroTmp = new Vector3()
 const tmpPos = new Vector3()
 const tmpLook = new Vector3()
 
@@ -31,7 +32,10 @@ export function CameraRig() {
     if (loc.world === 0 && loc.phase === 'dwell') {
       // hero: mulai dekat Bumi, lalu menjauh dan beralih mengorbit Matahari
       const b = smooth(0, 0.5, loc.t)
-      tmpPos.lerpVectors(heroCam, tmpPos, b)
+      // hero idle: kamera berayun pelan mengitari Bumi (kiri-kanan + naik-turun tipis)
+      heroTmp.copy(heroCam).sub(ep).applyAxisAngle(UP, Math.sin(t * 0.18) * 0.22).add(ep)
+      heroTmp.y += Math.sin(t * 0.13) * 0.35
+      tmpPos.lerpVectors(heroTmp, tmpPos, b)
       tmpLook.lerpVectors(ep, tmpLook, b)
     }
     camera.position.copy(tmpPos)
