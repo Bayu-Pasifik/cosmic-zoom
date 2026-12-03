@@ -6,12 +6,14 @@ import { Interstellar } from './worlds/Interstellar'
 import { Clusters } from './worlds/Clusters'
 import { Universe } from './worlds/Universe'
 import { CameraRig } from './CameraRig'
+import { ThemeController } from './ThemeController'
+import { PostFx } from './PostFx'
 
 export function Experience() {
   return (
     <>
-      <color attach="background" args={['#05060a']} />
       <ScaleController />
+      <ThemeController />
       <CameraRig />
       <NestedWorld index={0}>
         <Solar />
@@ -28,6 +30,7 @@ export function Experience() {
       <NestedWorld index={4}>
         <Universe />
       </NestedWorld>
+      <PostFx />
     </>
   )
 }
