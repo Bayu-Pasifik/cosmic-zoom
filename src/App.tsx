@@ -12,6 +12,7 @@ import { EndCta } from './ui/EndCta'
 import { AudioToggle } from './ui/Controls'
 import { AudioController } from './ui/AudioController'
 import { ScreenReader } from './ui/ScreenReader'
+import { FpsMeter } from './ui/FpsMeter'
 import { DPR, webglAvailable } from './lib/motion'
 import { ErrorBoundary } from './ui/ErrorBoundary'
 import { StaticFallback } from './ui/StaticFallback'
@@ -43,6 +44,7 @@ export default function App() {
       <AudioToggle />
       <AudioController />
       <ScreenReader />
+      {new URLSearchParams(location.search).has('fps') && <FpsMeter />}
       <Loader />
     </ErrorBoundary>
   )
