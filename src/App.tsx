@@ -9,6 +9,8 @@ import { TitleCard } from './ui/TitleCard'
 import { WorldPanel } from './ui/WorldPanel'
 import { Hero } from './ui/Hero'
 import { EndCta } from './ui/EndCta'
+import { AudioToggle } from './ui/Controls'
+import { AudioController } from './ui/AudioController'
 import { DPR } from './lib/motion'
 import { useCosmos } from './store/useCosmos'
 import { EarthLab } from './scenes/lab/EarthLab'
@@ -32,6 +34,8 @@ export default function App() {
       <WorldPanel />
       <Hero />
       <EndCta />
+      <AudioToggle />
+      <AudioController />
       <Loader />
     </>
   )
