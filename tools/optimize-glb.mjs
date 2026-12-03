@@ -26,7 +26,7 @@ await doc.transform(
   dedup(),
   weld(),
   textureCompress({ encoder: sharp, targetFormat: 'webp', resize: [1024, 1024], quality: 82 }),
-  quantize({ quantizePosition: 14, quantizeTexcoord: 14, quantizeNormal: 10 }),
+  quantize({ quantizePosition: 16, quantizeTexcoord: 14, quantizeNormal: 10 }),
   meshopt({ encoder: MeshoptEncoder, level: 'high' }),
 )
 // webp harus bukan 'required' agar dipahami loader modern; three mendukungnya, jadi dibiarkan.
