@@ -28,7 +28,7 @@ export function ScrollLayer() {
     }
   }, [])
   return (
-    <div ref={ref} className="scroll-layer" tabIndex={0} aria-label="Gulir untuk menjelajah">
+    <div ref={ref} className="scroll-layer" tabIndex={0} role="region" aria-label="Gulir atau tekan panah untuk menjelajah, tombol 1 sampai 5 melompat antar dunia">
       <div style={{ height: `${PAGES * 100}vh` }} />
     </div>
   )

@@ -11,6 +11,7 @@ import { Hero } from './ui/Hero'
 import { EndCta } from './ui/EndCta'
 import { AudioToggle } from './ui/Controls'
 import { AudioController } from './ui/AudioController'
+import { ScreenReader } from './ui/ScreenReader'
 import { DPR, webglAvailable } from './lib/motion'
 import { ErrorBoundary } from './ui/ErrorBoundary'
 import { StaticFallback } from './ui/StaticFallback'
@@ -41,6 +42,7 @@ export default function App() {
       <EndCta />
       <AudioToggle />
       <AudioController />
+      <ScreenReader />
       <Loader />
     </ErrorBoundary>
   )
