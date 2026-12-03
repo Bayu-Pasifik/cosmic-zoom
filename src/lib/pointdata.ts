@@ -48,3 +48,35 @@ export function loadPoints(url: string): Promise<PointData> {
   }
   return p
 }
+
+/** Format 'CZS1': uint32 N | float32 scale | N*int16[3] | N*uint8[4] (indeks atlas, ukuran, rotasi, tint). */
+export function parseSprites(buf: ArrayBuffer): { count: number; positions: Float32Array; data: Uint8Array } {
+  const dv = new DataView(buf)
+  const count = dv.getUint32(0, true)
+  const scale = dv.getFloat32(4, true)
+  const positions = new Float32Array(count * 3)
+  for (let i = 0; i < count * 3; i++) positions[i] = (dv.getInt16(8 + i * 2, true) / 32767) * scale
+  const data = new Uint8Array(buf.slice(8 + count * 6, 8 + count * 10))
+  return { count, positions, data }
+}
+
+export function spritesToGeometry(d: { positions: Float32Array; data: Uint8Array }): BufferGeometry {
+  const g = new BufferGeometry()
+  g.setAttribute('position', new BufferAttribute(d.positions, 3))
+  // idx dibaca sebagai 0..255 setelah dinormalisasi, jadi atribut dinormalkan (0..1) lalu dikalikan 255 di shader
+  g.setAttribute('aData', new BufferAttribute(d.data, 4, true))
+  return g
+}
+
+const spriteCache = new Map<string, Promise<ReturnType<typeof parseSprites>>>()
+export function loadSprites(url: string) {
+  let p = spriteCache.get(url)
+  if (!p) {
+    p = fetch(url).then((r) => {
+      if (!r.ok) throw new Error(`gagal memuat ${url}`)
+      return r.arrayBuffer().then(parseSprites)
+    })
+    spriteCache.set(url, p)
+  }
+  return p
+}
