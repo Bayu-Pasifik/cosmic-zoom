@@ -94,7 +94,7 @@ Item **(blokir)** menunggu keputusan di `PRD.md` §11.
 - [~] T7.4 Lighthouse (performa ≥ 80, aksesibilitas ≥ 95) — aksesibilitas 100, praktik terbaik 100, SEO 100 tercapai. Performa 63 (seluler) dan 70 (desktop) hanya terukur dengan WebGL perangkat lunak SwiftShader di headless (TBT 1,6–6,8 dtk dari rendering CPU); FCP/LCP 0,2–0,8 dtk, CLS 0,01. Perlu diukur ulang di perangkat dengan GPU nyata
 - [x] T7.5 SEO, Open Graph, kartu Twitter, noscript, favicon SVG, robots.txt, canonical — Lighthouse SEO 100
 - [x] T7.6 README, `credits.md` final, catatan lisensi data — 1,5 jam
-- [ ] T7.7 Deploy GitHub Pages, verifikasi situs langsung — 1 jam
+- [x] T7.7 Deploy GitHub Pages, verifikasi situs langsung — 1 jam
 - [ ] T7.8 Uji Firefox dan Safari (kendala Firefox via `127.0.0.1` di Portal Journey dicatat) — 2 jam
 
 ## Fase 8 — Pasca-MVP (opsional)
