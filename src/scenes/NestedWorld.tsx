@@ -3,6 +3,7 @@ import { useFrame } from '@react-three/fiber'
 import type { Group, Material, Mesh } from 'three'
 import { WORLDS } from '../lib/worlds'
 import { scaleState } from '../lib/scale'
+import { Marker } from './Marker'
 
 /**
  * Akar satu dunia. Skala dan opasitas diambil dari `scaleState`.
@@ -39,5 +40,8 @@ export function NestedWorld({ index, children }: { index: number; children: Reac
     }
   })
 
-  return <group ref={ref}>{children}</group>
+  return <group ref={ref}>
+      {children}
+      {index > 0 && <Marker position={entry} color={WORLDS[index - 1].accent} />}
+    </group>
 }

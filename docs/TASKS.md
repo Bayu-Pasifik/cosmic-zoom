@@ -28,7 +28,7 @@ Item **(blokir)** menunggu keputusan di `PRD.md` §11.
 - [x] T2.1 Dunia 1 placeholder: titik bintang tetangga + heliosfer — 3 jam
 - [x] T2.2 Dunia 3 placeholder: sprite kotak acak sebagai galaksi — 3 jam
 - [x] T2.3 Dunia 4 placeholder: titik + garis acak, bola CMB warna datar — 3 jam
-- [ ] T2.4 Transisi 0→1→2→3→4 lengkap, penanda lokasi tiap dunia — 6 jam
+- [x] T2.4 Transisi 0→1→2→3→4 lengkap, penanda lokasi tiap dunia — 6 jam
 - [ ] T2.5 Zustand store: dunia aktif, progress, audio, kualitas — 1 jam
 - [ ] T2.6 `useWorldTheme`: lerp fog, latar, bloom per dunia — 2 jam
 - [ ] T2.7 Uji Playwright: pemetaan scroll → dunia, tanpa galat konsol — 2 jam
