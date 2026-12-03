@@ -52,7 +52,7 @@ Item **(blokir)** menunggu keputusan di `PRD.md` §11.
 - [x] T4.1 Tulis awalan gaya dan prompt di `docs/prompts.md` — 1 jam
 - [x] T4.2 Tekstur planet: kumpulkan peta NASA domain publik 4K (Bumi, Bulan, Mars, Jupiter, Saturnus, Matahari) + 2K sisanya; ComfyUI hanya untuk awan, variasi, dan benda tanpa data; jahit kiri-kanan dan kutub — 6 jam
 - [x] T4.3 Sprite galaksi (spiral, elips, tak beraturan) 512×512, latar hitam, ~12 varian terpilih — 3 jam
-- [ ] T4.4 Atlas nebula 1024×1024 (4 varian) — 1,5 jam
+- [x] T4.4 Atlas nebula 1024×1024 (4 varian) — 1,5 jam
 - [ ] T4.5 Peta CMB 2048×1024 — 1 jam
 - [ ] T4.6 Konsep seni per dunia 1344×768 sebagai rujukan — 2 jam
 - [ ] T4.7 Pasca-proses: normal/roughness dari heightmap NASA (LOLA, MOLA), konversi KTX2 (Basis), kecilkan ukuran — 3 jam
