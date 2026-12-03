@@ -91,8 +91,8 @@ Item **(blokir)** menunggu keputusan di `PRD.md` §11.
 - [x] T7.1 Uji Playwright alur penuh (desktop, portrait, reduced-motion, tanpa WebGL) — 3 jam
 - [~] T7.2 Uji FPS di 3 perangkat; atur jumlah titik dan tier — alat siap: buka situs dengan `?fps` (FPS, minimum, tier). Pengukuran di perangkat nyata belum dilakukan; headless SwiftShader tidak mewakili GPU
 - [x] T7.3 Audit bundle: muat awal 1,85 MB (target ≤ 2 MB; sebelumnya 7,96), total perjalanan ≈ 12 MB (≤ 60 MB). GLB dipecah core 0,35 MB + LOD0 0,95 MB (tools/split-solar.mjs), Matahari dan awan Bumi dimuat setelah ready, dunia 1-4 lazy. Normal Bulan tetap WebP 2K (0,66 MB), KTX2 tidak perlu
-- [ ] T7.4 Lighthouse (performa ≥ 80, aksesibilitas ≥ 95) — 2 jam
-- [ ] T7.5 SEO, Open Graph, kartu Twitter, noscript — 1 jam
+- [~] T7.4 Lighthouse (performa ≥ 80, aksesibilitas ≥ 95) — aksesibilitas 100, praktik terbaik 100, SEO 100 tercapai. Performa 63 (seluler) dan 70 (desktop) hanya terukur dengan WebGL perangkat lunak SwiftShader di headless (TBT 1,6–6,8 dtk dari rendering CPU); FCP/LCP 0,2–0,8 dtk, CLS 0,01. Perlu diukur ulang di perangkat dengan GPU nyata
+- [x] T7.5 SEO, Open Graph, kartu Twitter, noscript, favicon SVG, robots.txt, canonical — Lighthouse SEO 100
 - [ ] T7.6 README, `credits.md` final, catatan lisensi data — 1,5 jam
 - [ ] T7.7 Deploy GitHub Pages, verifikasi situs langsung — 1 jam
 - [ ] T7.8 Uji Firefox dan Safari (kendala Firefox via `127.0.0.1` di Portal Journey dicatat) — 2 jam
