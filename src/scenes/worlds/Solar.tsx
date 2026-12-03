@@ -6,6 +6,7 @@ import { TEX } from '../../lib/assets'
 import { rng } from '../../lib/rng'
 import { BELT, EARTH, MOON, PLANETS, SUN_RADIUS, earthPos, planetPos, sunDirFrom } from '../../lib/solar'
 import { useCosmos } from '../../store/useCosmos'
+import { Tag } from '../Tag'
 import { Earth } from '../bodies/Earth'
 import { Planet } from '../bodies/Planet'
 import { useAsteroidGeometry } from '../bodies/useAsteroids'
@@ -50,6 +51,9 @@ function Sun() {
     </group>
   )
 }
+
+const NAMES: Record<string, string> = { mercury: 'Merkurius', venus: 'Venus', mars: 'Mars', jupiter: 'Jupiter', saturn: 'Saturnus', uranus: 'Uranus', neptune: 'Neptunus' }
+const AU: Record<string, string> = { mercury: '0,39 AU', venus: '0,72 AU', mars: '1,5 AU', jupiter: '5,2 AU', saturn: '9,6 AU', uranus: '19 AU', neptune: '30 AU' }
 
 const QUALITY_COUNT = { high: 1600, medium: 800, low: 350 }
 
@@ -116,6 +120,11 @@ export function Solar() {
       <Orbit r={430} />
       <Orbit r={520} />
       <Belt />
+      <Tag world={0} position={[0, SUN_RADIUS + 4, 0]} title="Matahari" sub="bintang tipe G" dist={[150, 900]} />
+      <Tag world={0} position={[ep[0], 5, ep[2]]} title="Bumi" sub="1 AU" dist={[150, 900]} />
+      {PLANETS.map((p) => (
+        <Tag key={'tag-' + p.id} world={0} position={[planetPos(p.orbit, p.angle)[0], p.radius + 4, planetPos(p.orbit, p.angle)[2]]} title={NAMES[p.id]} sub={AU[p.id]} dist={[150, 900]} />
+      ))}
     </Suspense>
   )
 }
