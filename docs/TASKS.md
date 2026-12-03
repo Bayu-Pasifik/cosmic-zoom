@@ -62,7 +62,7 @@ Item **(blokir)** menunggu keputusan di `PRD.md` §11.
 
 - [x] T5.1 Unduh HYG v3, tulis `tools/build-stars.mjs` → `stars.bin` (radius 20 ly + 5000 terang) — 3 jam **(blokir: cek lisensi dan keputusan data)**
 - [x] T5.2 Tabel galaksi bernama (Local Group, Messier terpilih) dan `tools/build-galaxies.mjs` — 3 jam
-- [ ] T5.3 `tools/build-web.mjs`: simpul + filamen jaring kosmik prosedural — 3 jam
+- [x] T5.3 `tools/build-web.mjs`: simpul + filamen jaring kosmik prosedural — 3 jam
 - [ ] T5.4 Shader `PointCloud` (atenuasi, magnitudo, warna, kedip) — 4 jam
 - [ ] T5.5 Shader `SpriteField` (atlas, additive, mask radial) — 3 jam
 - [ ] T5.6 Pasang dunia 0: planet GLB dengan `<Detailed>` LOD, atmosfer, bayangan cincin dan gerhana, orbit, sabuk asteroid, Matahari + korona — 8 jam

@@ -13,11 +13,11 @@ export function PointsLab() {
     loadPoints(asset(`data/${file}.bin`)).then((d) => setGeo(toGeometry(d)))
   }, [file])
   return (
-    <Canvas camera={{ position: [0, 5000, 9000], fov: 45, near: 1, far: 1e6 }}>
+    <Canvas camera={{ position: [0, 5000, 9000].map((v) => v * (file === 'cosmicweb' ? 20 : file === 'galaxies' ? 4 : 1)) as [number, number, number], fov: 45, near: 1, far: 1e7 }}>
       <color attach="background" args={['#05060a']} />
       {geo && (
         <points geometry={geo}>
-          <pointsMaterial vertexColors size={1.8} sizeAttenuation={false} transparent opacity={0.9} depthWrite={false} />
+          <pointsMaterial vertexColors size={file === 'cosmicweb' ? 1.4 : 1.8} sizeAttenuation={false} transparent opacity={0.9} depthWrite={false} />
         </points>
       )}
       <OrbitControls />
