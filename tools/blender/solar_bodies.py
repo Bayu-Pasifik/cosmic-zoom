@@ -41,8 +41,29 @@ def make_obj(sc, name, bm):
 
 
 def uv_sphere(seg, rings):
+    """Bola radius 1 dengan UV equirectangular (u = bujur, v = lintang). Face yang melintasi jahitan
+    (u tetap di [0,1]; titik jahitan diduplikasi per sisi); titik kutub memakai rata-rata u tetangganya."""
     bm = bmesh.new()
-    bmesh.ops.create_uvsphere(bm, u_segments=seg, v_segments=rings, radius=1.0, calc_uvs=True)
+    bmesh.ops.create_uvsphere(bm, u_segments=seg, v_segments=rings, radius=1.0, calc_uvs=False)
+    uv = bm.loops.layers.uv.verify()
+    for f in bm.faces:
+        us, loops = [], list(f.loops)
+        for l in loops:
+            p = l.vert.co
+            if abs(p.z) > 0.99999:
+                us.append(None)
+            else:
+                us.append(math.atan2(p.y, p.x) / (2 * math.pi) + 0.5)
+        known = [u for u in us if u is not None]
+        if known and max(known) - min(known) > 0.5:
+            # face melintasi jahitan: titik di jahitan (u ~ 0 atau 1) mengikuti sisi tempat titik lain berada, sehingga u tetap di [0,1]
+            others = [u for u in known if 1e-6 < u < 1 - 1e-6]
+            right = bool(others) and sum(others) / len(others) < 0.5
+            us = [None if u is None else (u if 1e-6 < u < 1 - 1e-6 else (0.0 if right else 1.0)) for u in us]
+        mean = sum(u for u in us if u is not None) / max(1, len([u for u in us if u is not None]))
+        for l, u in zip(loops, us):
+            p = l.vert.co
+            l[uv].uv = (mean if u is None else u, math.asin(max(-1.0, min(1.0, p.z))) / math.pi + 0.5)
     return bm
 
 
