@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { scaleState } from '../lib/scale'
+import { WORLDS } from '../lib/worlds'
 
 const MIN = 7
 const MAX = 27.5
@@ -63,6 +64,9 @@ export function Hud() {
       </div>
       <div className="hud-eq" ref={eq} />
       <div className="hud-bar">
+        {WORLDS.map((w) => (
+          <b key={w.id} className="hud-tick" style={{ left: `${((w.logMeters - MIN) / (MAX - MIN)) * 100}%` }} title={w.name} />
+        ))}
         <i ref={bar} />
       </div>
       <div className="hud-ends">

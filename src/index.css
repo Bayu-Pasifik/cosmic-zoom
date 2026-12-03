@@ -39,3 +39,4 @@ canvas { position: fixed !important; inset: 0; }
 .tag i { font-style: normal; color: var(--muted); }
 .tag-dot { position: absolute; left: -14px; width: 7px; height: 7px; border: 1px solid var(--accent); border-radius: 50%; }
 .flash { position: fixed; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(circle at 50% 50%, #fff2dc, #ffb45c 55%, transparent 100%); mix-blend-mode: screen; z-index: 20; }
+.hud-tick { position: absolute; top: -2px; width: 1px; height: 5px; background: var(--muted); opacity: 0.7; }
