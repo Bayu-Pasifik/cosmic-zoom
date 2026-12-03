@@ -82,7 +82,7 @@ Item **(blokir)** menunggu keputusan di `PRD.md` §11.
 - [x] T6.6 Label objek bernama (Matahari, planet, bintang, galaksi, gugus) yang muncul pada rentang jarak kamera; hover/tap tidak dipakai karena layer scroll menutup kanvas
 - [x] T6.7 Soundscape WebAudio per dunia, tombol suara — 3 jam
 - [x] T6.8 Loader, ready flag, preload bertahap per dunia — 2 jam
-- [ ] T6.9 Tier kualitas adaptif, `prefers-reduced-motion`, fallback statis, error boundary — 3 jam
+- [x] T6.9 Tier kualitas adaptif, `prefers-reduced-motion`, fallback statis, error boundary — 3 jam
 - [ ] T6.10 Konten pembaca layar, navigasi keyboard, cek kontras — 2 jam
 - [ ] T6.11 Teks fakta lima dunia, diperiksa terhadap NASA/ESA — 3 jam
 

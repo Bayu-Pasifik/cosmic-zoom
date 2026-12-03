@@ -11,18 +11,23 @@ import { Hero } from './ui/Hero'
 import { EndCta } from './ui/EndCta'
 import { AudioToggle } from './ui/Controls'
 import { AudioController } from './ui/AudioController'
-import { DPR } from './lib/motion'
+import { DPR, webglAvailable } from './lib/motion'
+import { ErrorBoundary } from './ui/ErrorBoundary'
+import { StaticFallback } from './ui/StaticFallback'
 import { useCosmos } from './store/useCosmos'
 import { EarthLab } from './scenes/lab/EarthLab'
 import { PointsLab } from './scenes/lab/PointsLab'
+
+const HAS_GL = webglAvailable()
 
 export default function App() {
   const quality = useCosmos((s) => s.quality)
   const lab = import.meta.env.DEV ? new URLSearchParams(location.search).get("lab") : null
   if (lab === "earth") return <EarthLab />
   if (lab === "points") return <PointsLab />
+  if (!HAS_GL) return <StaticFallback reason="Peramban ini tidak mendukung WebGL." />
   return (
-    <>
+    <ErrorBoundary fallback={<StaticFallback reason="Tampilan 3D gagal dimuat." />}>
       <Canvas camera={{ position: [0, 0, 30], fov: 50, near: 0.5, far: 1e6 }} gl={{ antialias: quality !== 'low', logarithmicDepthBuffer: true }} dpr={DPR[quality]}>
         <Experience />
       </Canvas>
@@ -37,6 +42,6 @@ export default function App() {
       <AudioToggle />
       <AudioController />
       <Loader />
-    </>
+    </ErrorBoundary>
   )
 }

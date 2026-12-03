@@ -100,3 +100,19 @@ button:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
 .audio.on .eq i:nth-child(2) { animation-delay: 0.15s; } .audio.on .eq i:nth-child(3) { animation-delay: 0.3s; } .audio.on .eq i:nth-child(4) { animation-delay: 0.45s; }
 @keyframes eq { 0%, 100% { height: 3px; } 50% { height: 12px; } }
 @media (max-width: 760px) { .audio-label { display: none; } }
+
+/* fallback statis */
+body:has(.static) { overflow: auto; height: auto; }
+.static { max-width: 760px; margin: 0 auto; padding: 48px 20px 80px; }
+.static h1 { font: 400 clamp(48px, 10vw, 96px)/0.95 var(--display); margin: 0 0 12px; }
+.static header p { color: var(--muted); margin: 0 0 8px; }
+.static .static-note { color: var(--accent); font: 12px var(--mono); }
+.static section { margin-top: 56px; }
+.static img { width: 100%; height: auto; display: block; margin-bottom: 18px; border: 1px solid var(--line); }
+.static h2 { font: 400 28px/1.15 var(--display); margin: 8px 0 12px; }
+.static p { color: #cdd1e2; }
+
+/* gerak dikurangi */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}

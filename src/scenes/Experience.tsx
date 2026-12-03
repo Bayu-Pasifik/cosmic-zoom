@@ -9,6 +9,7 @@ import { CameraRig } from './CameraRig'
 import { ThemeController } from './ThemeController'
 import { PostFx } from './PostFx'
 import { Suspense } from 'react'
+import { PerformanceMonitor } from '@react-three/drei'
 import { useCosmos } from '../store/useCosmos'
 
 /** Dunia dipasang hanya bila bersebelahan dengan dunia aktif; yang jauh dilepas agar memori dan muat awal kecil. */
@@ -20,9 +21,12 @@ function useMounted(i: number) {
 }
 
 export function Experience() {
+  const ready = useCosmos((s) => s.ready)
+  const lowerQuality = useCosmos((s) => s.lowerQuality)
   const m1 = useMounted(1), m2 = useMounted(2), m3 = useMounted(3), m4 = useMounted(4)
   return (
     <>
+      {ready && <PerformanceMonitor flipflops={2} onDecline={lowerQuality} />}
       <ScaleController />
       <ThemeController />
       <CameraRig />
