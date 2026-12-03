@@ -2,6 +2,7 @@ import { ScaleController } from './ScaleController'
 import { NestedWorld } from './NestedWorld'
 import { Solar } from './worlds/Solar'
 import { CameraRig } from './CameraRig'
+import { Interact } from './Interact'
 import { ThemeController } from './ThemeController'
 import { PostFx } from './PostFx'
 import { Suspense, lazy } from 'react'
@@ -31,6 +32,7 @@ export function Experience() {
       <ScaleController />
       <ThemeController />
       <CameraRig />
+      <Interact />
       <NestedWorld index={0}>
         <Solar />
       </NestedWorld>

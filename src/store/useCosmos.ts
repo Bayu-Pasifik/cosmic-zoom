@@ -7,6 +7,10 @@ interface CosmosState {
   audio: boolean
   ready: boolean
   quality: Quality
+  focusId: string | null
+  hoverId: string | null
+  setFocus: (id: string | null) => void
+  setHover: (id: string | null) => void
   setProgress: (p: number) => void
   setWorld: (w: number) => void
   setReady: () => void
@@ -20,6 +24,10 @@ export const useCosmos = create<CosmosState>((set) => ({
   audio: false,
   ready: false,
   quality: initialQuality(),
+  focusId: null,
+  hoverId: null,
+  setFocus: (focusId) => set({ focusId }),
+  setHover: (hoverId) => set((s) => (s.hoverId === hoverId ? s : { hoverId })),
   setProgress: (progress) => set({ progress }),
   setWorld: (world) => set({ world }),
   setReady: () => set({ ready: true }),

@@ -12,6 +12,7 @@ import { EndCta } from './ui/EndCta'
 import { AudioToggle } from './ui/Controls'
 import { AudioController } from './ui/AudioController'
 import { ScreenReader } from './ui/ScreenReader'
+import { BodyCard, HoverLabel } from './ui/BodyCard'
 import { FpsMeter } from './ui/FpsMeter'
 import { DPR, webglAvailable } from './lib/motion'
 import { ErrorBoundary } from './ui/ErrorBoundary'
@@ -39,6 +40,8 @@ export default function App() {
       <TransitionFlash />
       <TitleCard />
       <WorldPanel />
+      <BodyCard />
+      <HoverLabel />
       <Hero />
       <EndCta />
       <AudioToggle />
