@@ -90,7 +90,7 @@ Item **(blokir)** menunggu keputusan di `PRD.md` §11.
 
 - [x] T7.1 Uji Playwright alur penuh (desktop, portrait, reduced-motion, tanpa WebGL) — 3 jam
 - [~] T7.2 Uji FPS di 3 perangkat; atur jumlah titik dan tier — alat siap: buka situs dengan `?fps` (FPS, minimum, tier). Pengukuran di perangkat nyata belum dilakukan; headless SwiftShader tidak mewakili GPU
-- [ ] T7.3 Audit ukuran bundle dan muat awal ≤ 2 MB; code-split dunia — 3 jam
+- [x] T7.3 Audit bundle: muat awal 1,85 MB (target ≤ 2 MB; sebelumnya 7,96), total perjalanan ≈ 12 MB (≤ 60 MB). GLB dipecah core 0,35 MB + LOD0 0,95 MB (tools/split-solar.mjs), Matahari dan awan Bumi dimuat setelah ready, dunia 1-4 lazy. Normal Bulan tetap WebP 2K (0,66 MB), KTX2 tidak perlu
 - [ ] T7.4 Lighthouse (performa ≥ 80, aksesibilitas ≥ 95) — 2 jam
 - [ ] T7.5 SEO, Open Graph, kartu Twitter, noscript — 1 jam
 - [ ] T7.6 README, `credits.md` final, catatan lisensi data — 1,5 jam

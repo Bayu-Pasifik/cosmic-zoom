@@ -1,16 +1,17 @@
 import { ScaleController } from './ScaleController'
 import { NestedWorld } from './NestedWorld'
 import { Solar } from './worlds/Solar'
-import { MilkyWay } from './worlds/MilkyWay'
-import { Interstellar } from './worlds/Interstellar'
-import { Clusters } from './worlds/Clusters'
-import { Universe } from './worlds/Universe'
 import { CameraRig } from './CameraRig'
 import { ThemeController } from './ThemeController'
 import { PostFx } from './PostFx'
-import { Suspense } from 'react'
+import { Suspense, lazy } from 'react'
 import { PerformanceMonitor } from '@react-three/drei'
 import { useCosmos } from '../store/useCosmos'
+
+const Interstellar = lazy(() => import('./worlds/Interstellar').then((m) => ({ default: m.Interstellar })))
+const MilkyWay = lazy(() => import('./worlds/MilkyWay').then((m) => ({ default: m.MilkyWay })))
+const Clusters = lazy(() => import('./worlds/Clusters').then((m) => ({ default: m.Clusters })))
+const Universe = lazy(() => import('./worlds/Universe').then((m) => ({ default: m.Universe })))
 
 /** Dunia dipasang hanya bila bersebelahan dengan dunia aktif; yang jauh dilepas agar memori dan muat awal kecil. */
 function useMounted(i: number) {

@@ -76,7 +76,7 @@ canvas { position: fixed !important; inset: 0; }
 @media (max-width: 760px) { .panel { top: auto; bottom: 150px; margin-top: 0; left: 12px; right: 12px; width: auto; padding: 16px; } .panel h2 { font-size: 22px; } .panel p { font-size: 14px; } }
 
 /* hero */
-.hero { position: fixed; z-index: 11; left: max(24px, 6vw); bottom: 18vh; max-width: min(560px, 85vw); }
+.hero { position: fixed; z-index: 11; left: max(24px, 6vw); bottom: max(26vh, 190px); max-width: min(560px, 85vw); }
 .hero-title { font: 400 clamp(64px, 11vw, 150px)/0.9 var(--display); margin: 0; letter-spacing: -0.03em; }
 .hero-sub { font-size: clamp(15px, 1.5vw, 19px); color: var(--muted); max-width: 30em; margin: 18px 0 22px; }
 .hero-cue { background: none; border: 1px solid var(--accent); color: var(--text); font: 500 12px var(--mono); letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 20px; cursor: pointer; display: inline-flex; gap: 14px; align-items: center; }

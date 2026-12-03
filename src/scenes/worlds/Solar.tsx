@@ -7,6 +7,7 @@ import { rng } from '../../lib/rng'
 import { BELT, EARTH, MOON, PLANETS, SUN_RADIUS, earthPos, planetPos, sunDirFrom } from '../../lib/solar'
 import { useCosmos } from '../../store/useCosmos'
 import { Tag } from '../Tag'
+import { HiLodLoader } from '../bodies/useBodies'
 import { Earth } from '../bodies/Earth'
 import { Planet } from '../bodies/Planet'
 import { useAsteroidGeometry } from '../bodies/useAsteroids'
@@ -47,7 +48,6 @@ function Sun() {
       <sprite scale={[SUN_RADIUS * 7, SUN_RADIUS * 7, 1]}>
         <spriteMaterial map={glow} blending={2} depthWrite={false} transparent toneMapped={false} />
       </sprite>
-      <pointLight intensity={230} distance={0} decay={1} color="#fff1dc" />
     </group>
   )
 }
@@ -130,14 +130,16 @@ export function Solar() {
   const earthSun = useMemo(() => sunDirFrom(ep), [ep])
   return (
     <>
-      <Sun />
+      <pointLight intensity={230} distance={0} decay={1} color="#fff1dc" />
       <ambientLight intensity={0.02} />
       <group position={ep}>
         <Earth radius={EARTH.radius} sun={earthSun} />
       </group>
       {ready && (
         <Suspense fallback={null}>
+          <Sun />
           <SolarRest />
+          <HiLodLoader />
         </Suspense>
       )}
     </>

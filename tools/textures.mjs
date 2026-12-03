@@ -25,7 +25,7 @@ for (const [src, name, w, q] of jobs) {
   console.log(name, (fs.statSync(out).size / 1024).toFixed(0) + ' KB')
 }
 // awan: tingkatkan kontras agar kabut tipis hilang dan hanya sistem awan yang tersisa
-await sharp('data/raw/8k_earth_clouds.jpg', { limitInputPixels: false }).resize({ width: 2048 }).greyscale().linear(2.0, -0.55).webp({ quality: 78 }).toFile('public/textures/earth-clouds.webp')
+await sharp('data/raw/8k_earth_clouds.jpg', { limitInputPixels: false }).resize({ width: 2048 }).greyscale().linear(2.0, -0.55).webp({ quality: 55 }).toFile('public/textures/earth-clouds.webp')
 // roughness Bumi = kebalikan specular (laut mengilap, daratan kasar)
 await sharp('data/raw/8k_earth_specular_map.tif', { limitInputPixels: false }).resize({ width: 2048 }).greyscale().negate().webp({ quality: 82 }).toFile('public/textures/earth-rough.webp')
 await sharp('data/raw/8k_saturn_ring_alpha.png').webp({ quality: 90, alphaQuality: 90 }).toFile('public/textures/saturn-ring.webp')

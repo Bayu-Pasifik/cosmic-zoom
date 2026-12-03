@@ -1,15 +1,33 @@
-import { useMemo } from 'react'
+import { Suspense, useMemo, useRef } from 'react'
 import { Detailed, useTexture } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
 import { Color, MeshStandardMaterial, SRGBColorSpace, Vector3 } from 'three'
+import { useCosmos } from '../../store/useCosmos'
 import { TEX } from '../../lib/assets'
 import { Atmosphere } from './Atmosphere'
 import { useSolarGeometry } from './useBodies'
 
+/** Lapisan awan: dimuat setelah loader selesai (0,45 MB) dan dimunculkan perlahan. */
+function Clouds() {
+  const alphaMap = useTexture(TEX('earth-clouds'))
+  const mat = useRef<MeshStandardMaterial>(null)
+  useFrame((_, dt) => {
+    const m = mat.current
+    if (m && m.opacity < 0.8) m.opacity = Math.min(0.8, m.opacity + dt * 0.5)
+  })
+  return (
+    <mesh scale={1.008}>
+      <sphereGeometry args={[1, 128, 96]} />
+      <meshStandardMaterial ref={mat} color="white" alphaMap={alphaMap} transparent depthWrite={false} roughness={1} opacity={0} />
+    </mesh>
+  )
+}
+
 /** Bumi fotorealistik: PBR (albedo, normal, roughness), lampu kota di sisi malam, awan, atmosfer. radius = skala lokal. */
 export function Earth({ radius = 1, sun }: { radius?: number; sun: Vector3 }) {
   const geo = useSolarGeometry()
-  const [day, night, normal, rough, clouds] = useTexture([TEX('earth-day'), TEX('earth-night'), TEX('earth-normal'), TEX('earth-rough'), TEX('earth-clouds')])
+  const [day, night, normal, rough] = useTexture([TEX('earth-day'), TEX('earth-night'), TEX('earth-normal'), TEX('earth-rough')])
+  const ready = useCosmos((s) => s.ready)
   day.colorSpace = SRGBColorSpace
   night.colorSpace = SRGBColorSpace
 
@@ -37,10 +55,11 @@ export function Earth({ radius = 1, sun }: { radius?: number; sun: Vector3 }) {
             <mesh key={i} geometry={g} material={mat} />
           ))}
         </Detailed>
-        <mesh scale={1.008} rotation={[0, 0, 0]}>
-          <sphereGeometry args={[1, 128, 96]} />
-          <meshStandardMaterial color="white" alphaMap={clouds} transparent depthWrite={false} roughness={1} opacity={0.8} />
-        </mesh>
+        {ready && (
+          <Suspense fallback={null}>
+            <Clouds />
+          </Suspense>
+        )}
         <Atmosphere sun={sun} radius={1.03} />
       </group>
     </group>
