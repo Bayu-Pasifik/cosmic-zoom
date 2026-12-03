@@ -49,7 +49,7 @@ Item **(blokir)** menunggu keputusan di `PRD.md` §11.
 
 ## Fase 4 — Aset: ComfyUI
 
-- [ ] T4.1 Tulis awalan gaya dan prompt di `docs/prompts.md` — 1 jam
+- [x] T4.1 Tulis awalan gaya dan prompt di `docs/prompts.md` — 1 jam
 - [x] T4.2 Tekstur planet: kumpulkan peta NASA domain publik 4K (Bumi, Bulan, Mars, Jupiter, Saturnus, Matahari) + 2K sisanya; ComfyUI hanya untuk awan, variasi, dan benda tanpa data; jahit kiri-kanan dan kutub — 6 jam
 - [ ] T4.3 Sprite galaksi (spiral, elips, tak beraturan) 512×512, latar hitam, ~12 varian terpilih — 3 jam
 - [ ] T4.4 Atlas nebula 1024×1024 (4 varian) — 1,5 jam
