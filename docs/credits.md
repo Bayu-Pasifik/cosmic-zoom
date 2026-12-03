@@ -15,7 +15,15 @@ Diisi saat aset dipakai. Format: berkas, sumber, lisensi, tanggal unduh.
 | public/textures/earth-*.webp, moon, sun, mercury, venus, mars, jupiter, saturn, uranus, neptune, saturn-ring | Solar System Scope, https://www.solarsystemscope.com/textures/ (turunan data NASA) | CC BY 4.0, atribusi wajib: "Textures: Solar System Scope (CC BY 4.0), based on NASA data" | diunduh 2026-12-03, dikonversi ke WebP oleh tools/textures.mjs |
 | public/data/stars.bin, stars-named.json | HYG Database v4.1, https://github.com/astronexus/HYG-Database (turunan Hipparcos, Yale Bright Star, Gliese) | CC BY-SA 4.0; turunan ini dibagikan dengan lisensi sama | diolah tools/build-stars.mjs; jarak dipetakan secara non-linear (ilustrasi) |
 
-Rencana sumber: katalog HYG v3 (CC BY-SA, atribusi wajib); tekstur planet Solar System Scope (CC BY 4.0, turunan NASA); tabel Messier/Local Group (fakta).
+| public/data/milkyway.bin | dibuat sendiri (Blender, tools/blender/milkyway.py) | milik proyek | titik lengan spiral prosedural, bukan data survei |
+| public/data/galaxies.bin, galaxies-named.json | tabel galaksi bernama (Local Group, Messier terpilih; fakta) + sebaran prosedural | fakta tidak berhak cipta | tools/build-galaxies.mjs; posisi bernama disederhanakan |
+| public/data/cosmicweb.bin | dibuat sendiri, tools/build-web.mjs | milik proyek | jaring kosmik prosedural |
+| public/textures/galaxies-atlas.webp, nebulae-atlas.webp | dihasilkan ComfyUI (Z-Image Turbo) | mengikuti syarat model Z-Image Turbo; periksa sebelum penggunaan komersial | prompt di docs/prompts.md |
+| public/textures/cmb.webp | dibuat prosedural, tools/cmb.mjs | milik proyek | peta anisotropi ilustratif, bukan data Planck |
+| public/models/*.glb | dibuat sendiri di Blender (tools/blender/) | milik proyek | bola satuan LOD, cincin, asteroid |
+| public/fallback/world-*.webp, public/og.jpg | dihasilkan ComfyUI sebagai konsep seni | sama dengan atlas di atas | hanya untuk fallback statis dan pratinjau tautan |
+| @fontsource/fraunces, inter-tight, jetbrains-mono | Fontsource | SIL OFL 1.1 | di-host sendiri |
+| public/favicon.svg | dibuat sendiri | milik proyek | |
 
 ## Pemeriksaan fakta (teks di `src/lib/content.ts`)
 
