@@ -45,7 +45,7 @@ Item **(blokir)** menunggu keputusan di `PRD.md` §11.
 - [ ] T3.4 Skrip `tools/blender/cosmicweb.py` (cadangan, jika Node prosedural kurang bagus) — 3 jam
 - [x] T3.5 Model `hero-earth.glb` detail untuk hero (laut, awan, atmosfer rim) — 3 jam
 - [x] T3.6 Ekspor GLB mentah ke `blender/export/`, optimasi `tools/optimize-glb.mjs` ke `public/models/` — 1 jam
-- [ ] T3.7 Verifikasi tampilan di `look` (Blender) dan di browser — 1 jam
+- [x] T3.7 Verifikasi tampilan di `look` (Blender) dan di browser — 1 jam
 
 ## Fase 4 — Aset: ComfyUI
 
