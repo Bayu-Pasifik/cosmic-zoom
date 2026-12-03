@@ -13,7 +13,7 @@ export function PostFx() {
   if (quality === 'low') return null
   return (
     <EffectComposer multisampling={0}>
-      <Bloom ref={bloom as never} mipmapBlur luminanceThreshold={0.6} luminanceSmoothing={0.4} intensity={theme.bloom} />
+      <Bloom ref={bloom as never} mipmapBlur luminanceThreshold={0.85} luminanceSmoothing={0.3} intensity={theme.bloom} />
     </EffectComposer>
   )
 }
