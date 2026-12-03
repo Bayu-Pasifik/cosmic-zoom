@@ -21,3 +21,12 @@ canvas { position: fixed !important; inset: 0; }
 .loader-label { color: var(--muted); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; }
 .loader-bar { width: 200px; height: 2px; background: var(--line); margin: 16px auto 0; }
 .loader-bar i { display: block; height: 100%; background: var(--accent); transform-origin: left; }
+
+.hud { position: fixed; left: 24px; bottom: 24px; width: 260px; pointer-events: none; font-family: ui-monospace, 'JetBrains Mono', monospace; }
+.hud-label { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+.hud-num { font-size: 40px; margin-top: 4px; line-height: 1; }
+.hud-num sup { font-size: 20px; color: var(--accent); }
+.hud-eq { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-top: 6px; min-height: 2.6em; max-width: 260px; }
+.hud-bar { position: relative; height: 1px; background: var(--line); margin-top: 10px; overflow: visible; }
+.hud-bar i { position: absolute; top: -4px; width: 2px; height: 9px; margin-left: -1px; background: var(--accent); }
+.hud-ends { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); margin-top: 6px; }

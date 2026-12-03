@@ -19,7 +19,7 @@ Item **(blokir)** menunggu keputusan di `PRD.md` §11.
 - [x] T1.3 Dunia 0 placeholder (bola Matahari + 3 planet) dan Dunia 2 placeholder (cakram titik acak) — 3 jam
 - [x] T1.4 Transisi Tata Surya → Bima Sakti: dunia 0 mengecil ke penanda Matahari di dunia 2; uji tanpa jitter — 4 jam
 - [x] T1.5 Zoom out dan zoom in (scroll mundur) konsisten, tanpa lompatan — 2 jam
-- [ ] T1.6 HUD skala sederhana (angka eksponen interpolasi) — 2 jam
+- [x] T1.6 HUD skala sederhana (angka eksponen interpolasi) — 2 jam
 
 **Selesai bila:** scroll maju-mundur melewati transisi tanpa getar atau lompatan; kamera tidak pernah jauh dari origin lokal.
 

@@ -2,6 +2,7 @@ import { Canvas } from '@react-three/fiber'
 import { Experience } from './scenes/Experience'
 import { ScrollLayer } from './ui/ScrollLayer'
 import { Loader } from './ui/Loader'
+import { Hud } from './ui/Hud'
 import { DPR } from './lib/motion'
 import { useCosmos } from './store/useCosmos'
 
@@ -13,6 +14,7 @@ export default function App() {
         <Experience />
       </Canvas>
       <ScrollLayer />
+      <Hud />
       <div className="brand">Cosmic Zoom</div>
       <Loader />
     </>
