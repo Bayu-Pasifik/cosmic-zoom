@@ -1,0 +1,23 @@
+:root {
+  --bg: #05060a;
+  --surface: #0e1018;
+  --line: #262a3a;
+  --text: #eceef6;
+  --muted: #8a90a8;
+  --accent: #ffb45c;
+}
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; height: 100%; background: var(--bg); color: var(--text); overflow: hidden; }
+body { font-family: system-ui, sans-serif; }
+canvas { position: fixed !important; inset: 0; }
+.scroll-layer { position: fixed; inset: 0; overflow-y: scroll; outline: none; scrollbar-width: none; }
+.scroll-layer::-webkit-scrollbar { display: none; }
+.brand { position: fixed; top: 20px; left: 24px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; pointer-events: none; }
+.loader { position: fixed; inset: 0; background: var(--bg); display: grid; place-content: center; text-align: center; z-index: 50; }
+.loader.leaving { animation: out 0.6s forwards; }
+@keyframes out { to { opacity: 0; visibility: hidden; } }
+.loader-num { font-size: 56px; }
+.loader-num span { font-size: 18px; color: var(--muted); }
+.loader-label { color: var(--muted); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; }
+.loader-bar { width: 200px; height: 2px; background: var(--line); margin: 16px auto 0; }
+.loader-bar i { display: block; height: 100%; background: var(--accent); transform-origin: left; }
