@@ -4,7 +4,7 @@ import { updateScale } from '../lib/scale'
 import { useCosmos } from '../store/useCosmos'
 
 let smoothed = 0
-if (import.meta.env.DEV) (window as unknown as { __cz: unknown }).__cz = { get p() { return smoothed } }
+if (import.meta.env.DEV) (window as unknown as { __cz: unknown }).__cz = { get p() { return smoothed }, get world() { return useCosmos.getState().world } }
 
 /** Meredam scroll lalu menghitung state skala sekali per frame (prioritas -10, sebelum dunia dan kamera). */
 export function ScaleController() {
