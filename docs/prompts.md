@@ -28,6 +28,10 @@ Tekstur planet utama **tidak** dibuat dari prompt: dasarnya peta NASA domain pub
 
 | Tanggal | Prefix | Seed | Ukuran | Prompt |
 |---------|--------|------|--------|--------|
-| — | — | — | — | belum ada generasi |
+| 2026-12-03 | gal-spiral | 1–5 | 512×512 | a face-on spiral galaxy centered on pure black background, bright yellow core, blue spiral arms with dust lanes, nothing else in frame |
+| 2026-12-03 | gal-ell | 1–4 | 512×512 | an elliptical galaxy centered on pure black background, smooth warm yellow glow fading outward, no other objects (hasil: spiral miring/lentikular; dipakai sebagai varian) |
+| 2026-12-03 | gal-irr | 1–3 | 512×512 | an irregular dwarf galaxy centered on pure black background, clumpy blue star forming regions, no other objects |
+
+Atlas: `tools/atlas.mjs` -> `public/textures/galaxies-atlas.webp` (4 kolom x 3 baris, 512 px/ubin; urutan spiral 0-4, elips 5-8, tak beraturan 9-11). Bintang latar di sudut ubin dibuang oleh mask radial di shader.
 
 Catatan: model tidak menghasilkan alpha. Sprite dibuat di latar hitam murni dan dirender dengan additive blending.
