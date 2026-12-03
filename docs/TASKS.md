@@ -88,7 +88,7 @@ Item **(blokir)** menunggu keputusan di `PRD.md` §11.
 
 ## Fase 7 — Uji, Optimasi, Rilis (M4)
 
-- [ ] T7.1 Uji Playwright alur penuh (desktop, portrait, reduced-motion, tanpa WebGL) — 3 jam
+- [x] T7.1 Uji Playwright alur penuh (desktop, portrait, reduced-motion, tanpa WebGL) — 3 jam
 - [ ] T7.2 Uji FPS di 3 perangkat; atur jumlah titik dan tier — 3 jam
 - [ ] T7.3 Audit ukuran bundle dan muat awal ≤ 2 MB; code-split dunia — 3 jam
 - [ ] T7.4 Lighthouse (performa ≥ 80, aksesibilitas ≥ 95) — 2 jam
