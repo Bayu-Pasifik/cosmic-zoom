@@ -4,6 +4,7 @@ import { scaleState, smooth } from '../lib/scale'
 import { EARTH, earthPos, sunDirFrom, planetPos } from '../lib/solar'
 import { useCosmos } from '../store/useCosmos'
 import { input } from '../lib/input'
+import { reducedMotion } from '../lib/motion'
 
 const ELEV = 0.35
 const UP = new Vector3(0, 1, 0)
@@ -17,10 +18,12 @@ const tmpLook = new Vector3()
 
 /** Kamera mengorbit titik entri dengan jarak dari `scaleState.dist`; azimut bergeser pelan mengikuti progress. */
 export function CameraRig() {
-  useFrame(({ camera, size }) => {
+  useFrame(({ camera, size, clock }) => {
     const p = useCosmos.getState().progress
-    const az = p * Math.PI * 1.2 + input.pointerX * 0.15
-    const el = ELEV + input.pointerY * 0.08
+    // idle: kamera mengorbit pelan + naik-turun tipis supaya adegan tidak beku saat scroll berhenti
+    const t = reducedMotion ? 0 : clock.elapsedTime
+    const az = p * Math.PI * 1.2 + input.pointerX * 0.15 + t * 0.035
+    const el = ELEV + input.pointerY * 0.08 + Math.sin(t * 0.12) * 0.05
     const d = scaleState.dist
     tmpPos.set(Math.sin(az) * Math.cos(el) * d, Math.sin(el) * d, Math.cos(az) * Math.cos(el) * d)
     tmpLook.set(0, 0, 0)

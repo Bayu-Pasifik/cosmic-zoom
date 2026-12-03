@@ -12,7 +12,7 @@ export function Universe() {
   cmb.colorSpace = SRGBColorSpace
   return (
     <>
-      {web && <PointCloud geometry={web} size={3.2} attenuate={120000} gain={0.95} maxSize={10} />}
+      {web && <PointCloud geometry={web} size={3.2} attenuate={120000} gain={0.95} maxSize={10} twinkle={0.8} />}
       <mesh>
         <sphereGeometry args={[600000, 96, 64]} />
         <meshBasicMaterial map={cmb} color={new Color('#241610')} side={BackSide} depthWrite={false} toneMapped={false} />

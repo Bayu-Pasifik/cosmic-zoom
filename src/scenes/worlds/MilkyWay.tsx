@@ -44,7 +44,7 @@ export function MilkyWay() {
   const atlas = useTexture(TEX('nebulae-atlas'))
   return (
     <>
-      {pts && <PointCloud geometry={pts} size={3.1} attenuate={9000} gain={0.62} maxSize={12} />}
+      {pts && <PointCloud geometry={pts} size={3.1} attenuate={9000} gain={0.62} maxSize={12} twinkle={0.8} />}
       <SpriteField geometry={neb} atlas={atlas} grid={[2, 2]} scale={25} minPx={4} maxPx={260} />
       <Tag world={2} position={[0, 0, 0]} title="Pusat galaksi" sub="Sagittarius A*, 26.000 th. cahaya" />
     </>
