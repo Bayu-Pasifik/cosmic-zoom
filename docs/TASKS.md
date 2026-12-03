@@ -95,7 +95,7 @@ Item **(blokir)** menunggu keputusan di `PRD.md` §11.
 - [x] T7.5 SEO, Open Graph, kartu Twitter, noscript, favicon SVG, robots.txt, canonical — Lighthouse SEO 100
 - [x] T7.6 README, `credits.md` final, catatan lisensi data — 1,5 jam
 - [x] T7.7 Deploy GitHub Pages, verifikasi situs langsung — 1 jam
-- [ ] T7.8 Uji Firefox dan Safari (kendala Firefox via `127.0.0.1` di Portal Journey dicatat) — 2 jam
+- [x] T7.8 Uji Firefox dan WebKit (build Playwright, bukan Safari asli di macOS/iOS) pada situs langsung: 3D tampil, loader selesai, rail melompat, tanpa galat halaman (tools/e2e/browsers.mjs). Kendala Firefox via 127.0.0.1 tidak diuji; Safari iOS sungguhan belum
 
 ## Fase 8 — Pasca-MVP (opsional)
 
