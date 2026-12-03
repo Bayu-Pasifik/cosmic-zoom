@@ -15,7 +15,7 @@ export const CONTENT: WorldContent[] = [
     n: '00',
     name: 'Tata Surya',
     tagline: 'Satu bintang, delapan planet, miliaran batu.',
-    size: '≈ 100 AU',
+    size: '≈ 100 AU (heliopause ≈ 120 AU)',
     title: 'Rumah kita, dilihat dari luar',
     body: 'Matahari menampung lebih dari 99% massa seluruh Tata Surya. Delapan planet mengorbitnya, diselingi sabuk asteroid antara Mars dan Jupiter. Pada gambar ini ukuran planet dan jarak orbit disederhanakan agar tetap terlihat.',
     fact: 'Cahaya Matahari butuh sekitar 8 menit 20 detik untuk sampai ke Bumi, dan lebih dari 4 jam untuk sampai ke Neptunus.',
