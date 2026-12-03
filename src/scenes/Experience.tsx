@@ -3,6 +3,8 @@ import { NestedWorld } from './NestedWorld'
 import { Solar } from './worlds/Solar'
 import { MilkyWay } from './worlds/MilkyWay'
 import { Interstellar } from './worlds/Interstellar'
+import { Clusters } from './worlds/Clusters'
+import { Universe } from './worlds/Universe'
 import { CameraRig } from './CameraRig'
 
 export function Experience() {
@@ -19,6 +21,12 @@ export function Experience() {
       </NestedWorld>
       <NestedWorld index={2}>
         <MilkyWay />
+      </NestedWorld>
+      <NestedWorld index={3}>
+        <Clusters />
+      </NestedWorld>
+      <NestedWorld index={4}>
+        <Universe />
       </NestedWorld>
     </>
   )
