@@ -1,45 +1,23 @@
-import { useMemo } from 'react'
-import { BufferAttribute, BufferGeometry } from 'three'
-import { rng } from '../../lib/rng'
+import { useTexture } from '@react-three/drei'
+import { TEX } from '../../lib/assets'
+import { SpriteField } from '../SpriteField'
+import { Tag } from '../Tag'
+import { useJson, useSpriteGeometry } from '../usePointData'
 
-const CLUMPS: { c: [number, number, number]; r: number; n: number }[] = [
-  { c: [300, 120, -200], r: 700, n: 500 }, // Local Group
-  { c: [2500, 300, -1800], r: 1500, n: 2500 }, // Virgo
-  { c: [-9000, 2000, 8000], r: 3000, n: 3000 }, // Coma
-  { c: [14000, -3000, 5000], r: 2500, n: 1800 },
-  { c: [-6000, -2500, -12000], r: 2800, n: 2000 },
-]
+interface Named { name: string; dMly: number; pos: [number, number, number] }
+const SHOW = ['Andromeda (M31)', 'Messier 81', 'Gugus Virgo', 'Great Attractor (Norma)', 'Gugus Perseus', 'Gugus Coma']
 
-/** Placeholder dunia 3: gumpalan galaksi sebagai titik persegi, ditambah sebaran latar. Diganti sprite di T5.9. */
+/** Dunia 3: Local Group, Gugus Virgo, Great Attractor, Perseus, Coma. 22,5 rb sprite galaksi dari atlas ComfyUI. */
 export function Clusters() {
-  const geo = useMemo(() => {
-    const r = rng(23)
-    const bg = 6000
-    const total = CLUMPS.reduce((a, c) => a + c.n, 0) + bg
-    const pos = new Float32Array(total * 3)
-    let k = 0
-    const gauss = () => (r() + r() + r() + r() - 2) * 1.7
-    for (const c of CLUMPS)
-      for (let i = 0; i < c.n; i++) {
-        pos[k++] = c.c[0] + gauss() * c.r
-        pos[k++] = c.c[1] + gauss() * c.r * 0.7
-        pos[k++] = c.c[2] + gauss() * c.r
-      }
-    for (let i = 0; i < bg; i++) {
-      const rad = Math.cbrt(r()) * 40000
-      const th = r() * Math.PI * 2
-      const ph = Math.acos(2 * r() - 1)
-      pos[k++] = rad * Math.sin(ph) * Math.cos(th)
-      pos[k++] = rad * Math.cos(ph)
-      pos[k++] = rad * Math.sin(ph) * Math.sin(th)
-    }
-    const g = new BufferGeometry()
-    g.setAttribute('position', new BufferAttribute(pos, 3))
-    return g
-  }, [])
+  const geo = useSpriteGeometry('galaxies')
+  const named = useJson<Named[]>('galaxies-named')
+  const atlas = useTexture(TEX('galaxies-atlas'))
   return (
-    <points geometry={geo}>
-      <pointsMaterial color="#c8a0ff" size={2.5} sizeAttenuation={false} transparent depthWrite={false} />
-    </points>
+    <>
+      {geo && <SpriteField geometry={geo} atlas={atlas} scale={30} minPx={2.5} maxPx={200} />}
+      {(named ?? []).filter((n) => SHOW.includes(n.name)).map((n) => (
+        <Tag key={n.name} world={3} position={n.pos} title={n.name} sub={`${n.dMly.toLocaleString('id-ID', { maximumFractionDigits: 1 })} juta th. cahaya`} />
+      ))}
+    </>
   )
 }
