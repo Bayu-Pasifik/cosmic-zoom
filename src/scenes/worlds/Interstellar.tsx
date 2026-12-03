@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import { BufferAttribute, BufferGeometry } from 'three'
 import { rng } from '../../lib/rng'
 
-/** Placeholder dunia 1 (diganti data HYG di T5.7): Matahari kecil + titik bintang acak dalam bola. */
+/** Placeholder dunia 1 (diganti data HYG di T5.7): Matahari kecil, heliosfer transparan, titik bintang acak dalam bola. */
 export function Interstellar() {
   const geo = useMemo(() => {
     const r = rng(11)
@@ -23,8 +23,16 @@ export function Interstellar() {
   return (
     <>
       <mesh>
-        <sphereGeometry args={[6, 24, 24]} />
+        <sphereGeometry args={[4, 24, 24]} />
         <meshBasicMaterial color="#ffc46b" />
+      </mesh>
+      <mesh scale={[1.3, 0.9, 1]}>
+        <sphereGeometry args={[40, 48, 32]} />
+        <meshBasicMaterial color="#8fb8ff" transparent opacity={0.1} depthWrite={false} />
+      </mesh>
+      <mesh scale={[1.3, 0.9, 1]}>
+        <sphereGeometry args={[40.2, 48, 32]} />
+        <meshBasicMaterial color="#8fb8ff" wireframe transparent opacity={0.12} depthWrite={false} />
       </mesh>
       <points geometry={geo}>
         <pointsMaterial color="#8fb8ff" size={3} sizeAttenuation={false} transparent depthWrite={false} />

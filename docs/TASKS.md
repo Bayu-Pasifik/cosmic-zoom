@@ -25,7 +25,7 @@ Item **(blokir)** menunggu keputusan di `PRD.md` §11.
 
 ## Fase 2 — Kerangka Lima Dunia (M1)
 
-- [ ] T2.1 Dunia 1 placeholder: titik bintang tetangga + heliosfer — 3 jam
+- [x] T2.1 Dunia 1 placeholder: titik bintang tetangga + heliosfer — 3 jam
 - [ ] T2.2 Dunia 3 placeholder: sprite kotak acak sebagai galaksi — 3 jam
 - [ ] T2.3 Dunia 4 placeholder: titik + garis acak, bola CMB warna datar — 3 jam
 - [ ] T2.4 Transisi 0→1→2→3→4 lengkap, penanda lokasi tiap dunia — 6 jam
