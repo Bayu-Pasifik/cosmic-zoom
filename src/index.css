@@ -30,3 +30,7 @@ canvas { position: fixed !important; inset: 0; }
 .hud-bar { position: relative; height: 1px; background: var(--line); margin-top: 10px; overflow: visible; }
 .hud-bar i { position: absolute; top: -4px; width: 2px; height: 9px; margin-left: -1px; background: var(--accent); }
 .hud-ends { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); margin-top: 6px; }
+.tag { display: flex; align-items: center; gap: 8px; transform: translate(14px, -50%); white-space: nowrap; font-family: ui-monospace, 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: var(--text); text-shadow: 0 0 6px #000; }
+.tag b { font-weight: 500; text-transform: uppercase; }
+.tag i { font-style: normal; color: var(--muted); }
+.tag-dot { position: absolute; left: -14px; width: 7px; height: 7px; border: 1px solid var(--accent); border-radius: 50%; }

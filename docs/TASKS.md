@@ -66,7 +66,7 @@ Item **(blokir)** menunggu keputusan di `PRD.md` §11.
 - [x] T5.4 Shader `PointCloud` (atenuasi, magnitudo, warna, kedip) — 4 jam
 - [x] T5.5 Shader `SpriteField` (atlas, additive, mask radial) — 3 jam
 - [x] T5.6 Pasang dunia 0: planet GLB dengan `<Detailed>` LOD, atmosfer, bayangan cincin dan gerhana, orbit, sabuk asteroid, Matahari + korona — 8 jam
-- [ ] T5.7 Pasang dunia 1: bintang tetangga, label bintang bernama, heliosfer — 4 jam
+- [x] T5.7 Pasang dunia 1: bintang tetangga, label bintang bernama, heliosfer — 4 jam
 - [ ] T5.8 Pasang dunia 2: cakram Bima Sakti, debu, nebula, penanda "Anda di sini", Awan Magellan — 6 jam
 - [ ] T5.9 Pasang dunia 3: galaksi sprite, Local Group, Virgo, filamen — 5 jam
 - [ ] T5.10 Pasang dunia 4: jaring kosmik, cangkang CMB — 4 jam
