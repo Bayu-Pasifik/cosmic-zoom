@@ -104,7 +104,7 @@ Rincian ada di `DESIGN.md` §8 dan `TASKS.md`.
 | Bintang terdekat | Katalog HYG v3 (derivasi Hipparcos/Yale/Gliese) | CC BY-SA; wajib atribusi, cek syarat sebelum pakai langsung |
 | Galaksi terdekat | Daftar Messier + Local Group (data publik) | Fakta, bebas |
 | Struktur skala besar | 2MRS atau data jaring kosmik publik; fallback prosedural (noise Voronoi/filament) | Cek lisensi; fallback tidak berisiko |
-| Tekstur planet | Tekstur NASA domain publik (Blue Marble, LROC, Mars MOLA/Viking, Juno/Cassini mosaik) sebagai dasar fotorealistik; ComfyUI untuk pelengkap (awan, variasi, bagian tanpa data) | Periksa halaman lisensi tiap berkas; catat di `credits.md`. Hindari tekstur pihak ketiga berlisensi tak jelas |
+| Tekstur planet | Tekstur Solar System Scope (CC BY 4.0, turunan data NASA: Blue Marble, LROC, Viking, Cassini, dst.) sebagai dasar fotorealistik; ComfyUI untuk pelengkap (awan, variasi, bagian tanpa data) | Periksa halaman lisensi tiap berkas; catat di `credits.md`. Hindari tekstur pihak ketiga berlisensi tak jelas |
 | Fakta teks | NASA / ESA, ditulis ulang dengan kata sendiri | Tidak menyalin kalimat |
 
 ## 9. Metrik Keberhasilan
