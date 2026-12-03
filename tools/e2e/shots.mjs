@@ -18,7 +18,8 @@ for (const p of plist.split(',').map(Number)) {
     const el = document.querySelector('.scroll-layer')
     el.scrollTo({ top: p * (el.scrollHeight - el.clientHeight), behavior: 'instant' })
   }, p)
-  await page.waitForTimeout(1800)
+  await page.waitForFunction(() => { const el = document.querySelector(".scroll-layer"); return Math.abs(window.__cz.p - el.scrollTop / (el.scrollHeight - el.clientHeight)) < 1e-4 }, null, { timeout: 120000 })
+  await page.waitForTimeout(1200)
   await page.screenshot({ path: `comfy/output/shots/${prefix}-${p}.png` })
 }
 console.log('errors:', errors.filter((e) => !e.includes('favicon')))

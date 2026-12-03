@@ -1,34 +1,24 @@
-import { useMemo } from 'react'
-import { BackSide, BufferAttribute, BufferGeometry } from 'three'
-import { rng } from '../../lib/rng'
+import { useTexture } from '@react-three/drei'
+import { BackSide, Color, SRGBColorSpace } from 'three'
+import { TEX } from '../../lib/assets'
+import { PointCloud } from '../PointCloud'
+import { Tag } from '../Tag'
+import { usePointGeometry } from '../usePointData'
 
-/** Placeholder dunia 4: titik jaring kosmik acak di dalam cangkang CMB berwarna datar. Diganti prosedural/Fase 5 di T5.10. */
+/** Dunia 4: jaring kosmik prosedural (120k titik) di dalam cangkang CMB (peta anisotropi bergaya Planck). */
 export function Universe() {
-  const geo = useMemo(() => {
-    const r = rng(31)
-    const n = 40000
-    const pos = new Float32Array(n * 3)
-    for (let i = 0; i < n; i++) {
-      const rad = Math.cbrt(r()) * 150000
-      const th = r() * Math.PI * 2
-      const ph = Math.acos(2 * r() - 1)
-      pos[i * 3] = rad * Math.sin(ph) * Math.cos(th)
-      pos[i * 3 + 1] = rad * Math.cos(ph)
-      pos[i * 3 + 2] = rad * Math.sin(ph) * Math.sin(th)
-    }
-    const g = new BufferGeometry()
-    g.setAttribute('position', new BufferAttribute(pos, 3))
-    return g
-  }, [])
+  const web = usePointGeometry('cosmicweb')
+  const cmb = useTexture(TEX('cmb'))
+  cmb.colorSpace = SRGBColorSpace
   return (
     <>
-      <points geometry={geo}>
-        <pointsMaterial color="#ff9a6a" size={1.6} sizeAttenuation={false} transparent depthWrite={false} />
-      </points>
+      {web && <PointCloud geometry={web} size={3.2} attenuate={120000} gain={0.95} maxSize={10} />}
       <mesh>
-        <sphereGeometry args={[450000, 48, 32]} />
-        <meshBasicMaterial color="#ff7a45" side={BackSide} transparent opacity={0.22} depthWrite={false} />
+        <sphereGeometry args={[600000, 96, 64]} />
+        <meshBasicMaterial map={cmb} color={new Color('#241610')} side={BackSide} depthWrite={false} toneMapped={false} />
       </mesh>
+      <Tag world={4} position={[0, 0, 0]} title="Supergugus Laniakea" sub="Rumah Bima Sakti, sekitar 500 juta th. cahaya" />
+      <Tag world={4} position={[260000, 90000, -300000]} title="Latar gelombang mikro kosmik" sub="cahaya tertua, 380.000 tahun setelah Big Bang" minFade={0.2} />
     </>
   )
 }

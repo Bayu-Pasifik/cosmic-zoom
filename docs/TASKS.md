@@ -69,7 +69,7 @@ Item **(blokir)** menunggu keputusan di `PRD.md` §11.
 - [x] T5.7 Pasang dunia 1: bintang tetangga, label bintang bernama, heliosfer — 4 jam
 - [x] T5.8 Pasang dunia 2: cakram Bima Sakti, debu, nebula, penanda "Anda di sini", Awan Magellan — 6 jam
 - [x] T5.9 Pasang dunia 3: galaksi sprite, Local Group, Virgo, filamen — 5 jam
-- [ ] T5.10 Pasang dunia 4: jaring kosmik, cangkang CMB — 4 jam
+- [x] T5.10 Pasang dunia 4: jaring kosmik, cangkang CMB — 4 jam
 - [ ] T5.11 Bloom, grading, butiran film, kilatan transisi, aberasi kromatik — 3 jam
 
 ## Fase 6 — UI, Audio, Aksesibilitas (M3)
