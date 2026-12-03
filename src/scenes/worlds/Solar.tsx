@@ -91,22 +91,16 @@ function Belt() {
   )
 }
 
-/** Dunia 0: Tata Surya ilustratif fotorealistik. Matahari di origin; Bumi pada EARTH.orbit dipakai juga untuk hero. */
-export function Solar() {
+/** Bagian dunia 0 yang dimuat setelah loader selesai: planet lain, Bulan, sabuk, orbit, label. */
+function SolarRest() {
   const ep = useMemo(() => planetPos(EARTH.orbit, EARTH.angle), [])
-  const earthSun = useMemo(() => sunDirFrom(ep), [ep])
   const planetSuns = useMemo(() => PLANETS.map((p) => sunDirFrom(planetPos(p.orbit, p.angle))), [])
   const moonPos = useMemo<[number, number, number]>(() => {
     const e = earthPos()
     return [e.x + MOON.dist * 0.8, 0.8, e.z + MOON.dist * 0.6]
   }, [])
   return (
-    <Suspense fallback={null}>
-      <Sun />
-      <ambientLight intensity={0.02} />
-      <group position={ep}>
-        <Earth radius={EARTH.radius} sun={earthSun} />
-      </group>
+    <>
       <Planet radius={MOON.radius} map="moon" normalMap="moon-normal" normalScale={1.1} sun={sunDirFrom(moonPos)} position={moonPos} spin={0.01} />
       {PLANETS.map((p, i) => (
         <Planet key={p.id} radius={p.radius} map={p.map} normalMap={p.normalMap} normalScale={p.normalScale} tilt={p.tilt} spin={p.spin} atmosphere={p.atmosphere} ring={p.ring} sun={planetSuns[i]} position={planetPos(p.orbit, p.angle)} />
@@ -125,6 +119,27 @@ export function Solar() {
       {PLANETS.map((p) => (
         <Tag key={'tag-' + p.id} world={0} position={[planetPos(p.orbit, p.angle)[0], p.radius + 4, planetPos(p.orbit, p.angle)[2]]} title={NAMES[p.id]} sub={AU[p.id]} dist={[150, 900]} />
       ))}
-    </Suspense>
+    </>
+  )
+}
+
+/** Dunia 0: Tata Surya ilustratif fotorealistik. Matahari di origin; Bumi pada EARTH.orbit dipakai juga untuk hero. */
+export function Solar() {
+  const ready = useCosmos((s) => s.ready)
+  const ep = useMemo(() => planetPos(EARTH.orbit, EARTH.angle), [])
+  const earthSun = useMemo(() => sunDirFrom(ep), [ep])
+  return (
+    <>
+      <Sun />
+      <ambientLight intensity={0.02} />
+      <group position={ep}>
+        <Earth radius={EARTH.radius} sun={earthSun} />
+      </group>
+      {ready && (
+        <Suspense fallback={null}>
+          <SolarRest />
+        </Suspense>
+      )}
+    </>
   )
 }

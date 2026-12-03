@@ -4,7 +4,7 @@
 import sharp from 'sharp'
 
 const jobs = [
-  ['moon', 4096, 3.2],
+  ['moon', 2048, 2.6],
   ['mars', 2048, 2.0],
   ['mercury', 2048, 3.0],
 ]
