@@ -17,7 +17,7 @@ Item **(blokir)** menunggu keputusan di `PRD.md` §11.
 - [x] T1.1 `ScaleController`: scroll → `worldIndex` + `t`, `rootScale` per dunia — 3 jam
 - [x] T1.2 `NestedWorld`: akar dengan skala, hanya mount dunia aktif ± 1 — 2 jam
 - [x] T1.3 Dunia 0 placeholder (bola Matahari + 3 planet) dan Dunia 2 placeholder (cakram titik acak) — 3 jam
-- [ ] T1.4 Transisi Tata Surya → Bima Sakti: dunia 0 mengecil ke penanda Matahari di dunia 2; uji tanpa jitter — 4 jam
+- [x] T1.4 Transisi Tata Surya → Bima Sakti: dunia 0 mengecil ke penanda Matahari di dunia 2; uji tanpa jitter — 4 jam
 - [ ] T1.5 Zoom out dan zoom in (scroll mundur) konsisten, tanpa lompatan — 2 jam
 - [ ] T1.6 HUD skala sederhana (angka eksponen interpolasi) — 2 jam
 

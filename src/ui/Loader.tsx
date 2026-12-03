@@ -3,18 +3,19 @@ import { useProgress } from '@react-three/drei'
 import { useCosmos } from '../store/useCosmos'
 
 export function Loader() {
-  const { progress } = useProgress()
+  const { progress, active, total } = useProgress()
   const setReady = useCosmos((s) => s.setReady)
+  const idle = !active && total === 0 // belum ada aset yang diminta (placeholder prosedural)
   const [phase, setPhase] = useState<'loading' | 'leaving' | 'gone'>('loading')
 
   useEffect(() => {
-    if (progress < 100 || phase !== 'loading') return
+    if ((progress < 100 && !idle) || phase !== 'loading') return
     const t = setTimeout(() => {
       setPhase('leaving')
       setReady()
     }, 500)
     return () => clearTimeout(t)
-  }, [progress, phase, setReady])
+  }, [progress, idle, phase, setReady])
 
   // pengaman: jangan menahan pengunjung bila ada aset yang gagal dimuat
   useEffect(() => {

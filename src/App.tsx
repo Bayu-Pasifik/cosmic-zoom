@@ -9,7 +9,7 @@ export default function App() {
   const quality = useCosmos((s) => s.quality)
   return (
     <>
-      <Canvas camera={{ position: [0, 0, 4], fov: 50 }} gl={{ antialias: quality !== 'low' }} dpr={DPR[quality]}>
+      <Canvas camera={{ position: [0, 0, 30], fov: 50, near: 0.5, far: 1e6 }} gl={{ antialias: quality !== 'low', logarithmicDepthBuffer: true }} dpr={DPR[quality]}>
         <Experience />
       </Canvas>
       <ScrollLayer />
