@@ -9,7 +9,7 @@ Item **(blokir)** menunggu keputusan di `PRD.md` §11.
 - [x] T0.2 Verifikasi Blender MCP (Blender 5.3.0 terhubung; addon protokol 16 vs 17 hanya peringatan) — 0,5 jam
 - [x] T0.3 Verifikasi ComfyUI + Z-Image Turbo hidup, salin `comfy/run.mjs` dan workflow dari Portal Journey — 1 jam
 - [x] T0.4 Scaffold Vite + React + TS + R3F + drei + postprocessing + zustand; salin `ScrollLayer`, loader, audio, tier kualitas dari Portal Journey — 2 jam
-- [ ] T0.5 Init git, `.gitignore` (termasuk `blender/export/`), repo GitHub, workflow GitHub Pages — 1 jam
+- [x] T0.5 Init git, `.gitignore` (termasuk `blender/export/`), repo GitHub, workflow GitHub Pages — 1 jam
 - [ ] T0.6 Tulis `credits.md` dan `prompts.md` awal — 0,5 jam
 
 ## Fase 1 — Prototipe Presisi (M0)
