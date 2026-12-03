@@ -1,7 +1,7 @@
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { Bloom, ChromaticAberration, EffectComposer, Noise, Vignette } from '@react-three/postprocessing'
-import { BlendFunction } from 'postprocessing'
+import { Bloom, ChromaticAberration, EffectComposer, Noise, ToneMapping, Vignette } from '@react-three/postprocessing'
+import { BlendFunction, ToneMappingMode } from 'postprocessing'
 import { Vector2 } from 'three'
 import { theme } from '../hooks/useWorldTheme'
 import { reducedMotion } from '../lib/motion'
@@ -24,8 +24,9 @@ export function PostFx() {
     <EffectComposer multisampling={0}>
       <Bloom ref={bloom as never} mipmapBlur luminanceThreshold={0.85} luminanceSmoothing={0.3} intensity={theme.bloom} />
       <ChromaticAberration offset={offset} radialModulation modulationOffset={0.2} />
+      <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
       <Vignette eskil={false} offset={0.25} darkness={0.55} />
-      <Noise premultiply blendFunction={BlendFunction.SOFT_LIGHT} opacity={0.35} />
+      <Noise premultiply blendFunction={BlendFunction.OVERLAY} opacity={0.12} />
     </EffectComposer>
   )
 }

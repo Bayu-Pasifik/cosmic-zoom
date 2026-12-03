@@ -47,7 +47,6 @@ export function MilkyWay() {
       {pts && <PointCloud geometry={pts} size={3.1} attenuate={9000} gain={0.62} maxSize={12} />}
       <SpriteField geometry={neb} atlas={atlas} grid={[2, 2]} scale={25} minPx={4} maxPx={260} />
       <Tag world={2} position={[0, 0, 0]} title="Pusat galaksi" sub="Sagittarius A*, 26.000 th. cahaya" />
-      <Tag world={2} position={[3300, 0, 0]} title="Matahari" sub="Lengan Orion" />
     </>
   )
 }

@@ -52,3 +52,41 @@ canvas { position: fixed !important; inset: 0; }
 .rail-dot:hover .rail-name, .rail-dot:focus-visible .rail-name { opacity: 1; }
 .rail-dot:focus-visible { outline: 1px solid var(--accent); outline-offset: 6px; }
 @media (max-width: 760px) { .rail { right: 12px; gap: 16px; } .rail-n { display: none; } }
+
+/* kartu judul */
+.title-card { position: fixed; z-index: 12; pointer-events: none; left: 24px; top: 56px; transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s; transform-origin: left top; }
+.title-card .tc-n { font: 500 12px var(--mono); letter-spacing: 0.2em; color: var(--accent); }
+.title-card .tc-name { font: 400 22px/1.1 var(--display); margin: 2px 0 0; letter-spacing: -0.01em; }
+.title-card .tc-tag { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+.title-card.big { transform: translate(max(24px, 6vw), 34vh) scale(1); }
+.title-card.big .tc-name { font-size: clamp(48px, 9vw, 120px); line-height: 0.95; font-weight: 400; }
+.title-card.big .tc-n { font-size: clamp(14px, 1.6vw, 20px); }
+.title-card.big .tc-tag { font-size: clamp(15px, 1.6vw, 22px); }
+.title-card:not(.big) .tc-name { font-size: 22px; }
+
+/* panel dunia */
+.panel { position: fixed; z-index: 11; width: min(420px, calc(100vw - 48px)); top: 50%; margin-top: -170px; background: rgba(14, 16, 24, 0.86); border: 1px solid var(--line); border-left: 2px solid var(--accent); padding: 22px 24px; opacity: 0; backdrop-filter: blur(6px); }
+.panel-right { right: max(80px, 7vw); }
+.panel-left { left: max(24px, 6vw); }
+.panel h2 { font: 400 28px/1.15 var(--display); margin: 8px 0 12px; }
+.panel p { font-size: 15px; margin: 0 0 12px; color: #cdd1e2; }
+.panel-meta { font: 500 11px var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+.panel-fact { border-top: 1px solid var(--line); padding-top: 12px; color: var(--text) !important; }
+.panel-q { font: italic 400 16px var(--display); color: var(--accent) !important; margin-bottom: 0 !important; }
+@media (max-width: 760px) { .panel { top: auto; bottom: 150px; margin-top: 0; left: 12px; right: 12px; width: auto; padding: 16px; } .panel h2 { font-size: 22px; } .panel p { font-size: 14px; } }
+
+/* hero */
+.hero { position: fixed; z-index: 11; left: max(24px, 6vw); bottom: 18vh; max-width: min(560px, 85vw); }
+.hero-title { font: 400 clamp(64px, 11vw, 150px)/0.9 var(--display); margin: 0; letter-spacing: -0.03em; }
+.hero-sub { font-size: clamp(15px, 1.5vw, 19px); color: var(--muted); max-width: 30em; margin: 18px 0 22px; }
+.hero-cue { background: none; border: 1px solid var(--accent); color: var(--text); font: 500 12px var(--mono); letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 20px; cursor: pointer; display: inline-flex; gap: 14px; align-items: center; }
+.hero-cue i { width: 1px; height: 20px; background: var(--accent); animation: cue 1.6s ease-in-out infinite; }
+@keyframes cue { 0%, 100% { transform: scaleY(0.4); } 50% { transform: scaleY(1); } }
+.hero-cue:hover { background: rgba(255, 180, 92, 0.12); }
+
+/* CTA akhir */
+.end-cta { position: fixed; z-index: 11; left: 50%; bottom: 12vh; transform: translateX(-50%); display: flex; gap: 14px; opacity: 0; }
+.cta-main { background: var(--accent); color: #130c05; border: 0; font: 600 14px var(--body); letter-spacing: 0.08em; text-transform: uppercase; padding: 16px 34px; cursor: pointer; clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%); }
+.cta-ghost { background: none; color: var(--text); border: 1px solid var(--line); font: 500 12px var(--mono); letter-spacing: 0.16em; text-transform: uppercase; padding: 0 22px; cursor: pointer; }
+.cta-ghost:hover { border-color: var(--accent); }
+button:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }

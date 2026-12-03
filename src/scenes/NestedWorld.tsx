@@ -4,6 +4,7 @@ import type { Group, Material, Mesh } from 'three'
 import { WORLDS } from '../lib/worlds'
 import { scaleState } from '../lib/scale'
 import { Marker } from './Marker'
+import { Tag } from './Tag'
 
 /**
  * Akar satu dunia. Skala dan opasitas diambil dari `scaleState`.
@@ -48,6 +49,11 @@ export function NestedWorld({ index, children }: { index: number; children: Reac
 
   return <group ref={ref}>
       {children}
-      {index > 0 && <Marker position={entry} color={WORLDS[index - 1].accent} />}
+      {index > 0 && (
+        <>
+          <Marker position={entry} color={WORLDS[index - 1].accent} />
+          <Tag world={index} position={entry} title="Anda di sini" sub={WORLDS[index].here} minFade={0.3} />
+        </>
+      )}
     </group>
 }

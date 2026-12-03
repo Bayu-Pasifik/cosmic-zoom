@@ -17,7 +17,7 @@ const tmpLook = new Vector3()
 
 /** Kamera mengorbit titik entri dengan jarak dari `scaleState.dist`; azimut bergeser pelan mengikuti progress. */
 export function CameraRig() {
-  useFrame(({ camera }) => {
+  useFrame(({ camera, size }) => {
     const p = useCosmos.getState().progress
     const az = p * Math.PI * 1.2 + input.pointerX * 0.15
     const el = ELEV + input.pointerY * 0.08
@@ -33,6 +33,11 @@ export function CameraRig() {
     }
     camera.position.copy(tmpPos)
     camera.lookAt(tmpLook)
+    // hero: Bumi digeser ke kanan agar judul di kiri tidak menimpa; tidak di layar potret
+    const heroK = loc.world === 0 && loc.phase === "dwell" ? 1 - smooth(0, 0.5, loc.t) : 0
+    const w = size.width, h = size.height
+    if (heroK > 0.002 && w > h) camera.setViewOffset(w, h, -w * 0.2 * heroK, 0, w, h)
+    else if (camera.view?.enabled) camera.clearViewOffset()
   })
   return null
 }

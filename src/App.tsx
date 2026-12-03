@@ -5,6 +5,10 @@ import { Loader } from './ui/Loader'
 import { Hud } from './ui/Hud'
 import { ProgressRail } from './ui/ProgressRail'
 import { TransitionFlash } from './ui/TransitionFlash'
+import { TitleCard } from './ui/TitleCard'
+import { WorldPanel } from './ui/WorldPanel'
+import { Hero } from './ui/Hero'
+import { EndCta } from './ui/EndCta'
 import { DPR } from './lib/motion'
 import { useCosmos } from './store/useCosmos'
 import { EarthLab } from './scenes/lab/EarthLab'
@@ -24,7 +28,10 @@ export default function App() {
       <Hud />
       <ProgressRail />
       <TransitionFlash />
-      <div className="brand">Cosmic Zoom</div>
+      <TitleCard />
+      <WorldPanel />
+      <Hero />
+      <EndCta />
       <Loader />
     </>
   )

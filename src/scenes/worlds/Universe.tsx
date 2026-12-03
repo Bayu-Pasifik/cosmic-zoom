@@ -17,7 +17,6 @@ export function Universe() {
         <sphereGeometry args={[600000, 96, 64]} />
         <meshBasicMaterial map={cmb} color={new Color('#241610')} side={BackSide} depthWrite={false} toneMapped={false} />
       </mesh>
-      <Tag world={4} position={[0, 0, 0]} title="Supergugus Laniakea" sub="Rumah Bima Sakti, sekitar 500 juta th. cahaya" />
       <Tag world={4} position={[260000, 90000, -300000]} title="Latar gelombang mikro kosmik" sub="cahaya tertua, 380.000 tahun setelah Big Bang" minFade={0.2} />
     </>
   )

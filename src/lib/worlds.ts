@@ -8,6 +8,8 @@ export interface WorldDef {
   bloom: number
   /** posisi lokal titik "kita" (lokasi dunia sebelumnya) di dunia ini; menjadi origin frame kamera */
   entry: [number, number, number]
+  /** teks di penanda "Anda di sini" untuk dunia ini */
+  here: string
 }
 
 export const WORLDS: WorldDef[] = [
