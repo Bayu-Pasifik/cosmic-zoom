@@ -6,10 +6,13 @@ import { Hud } from './ui/Hud'
 import { DPR } from './lib/motion'
 import { useCosmos } from './store/useCosmos'
 import { EarthLab } from './scenes/lab/EarthLab'
+import { PointsLab } from './scenes/lab/PointsLab'
 
 export default function App() {
   const quality = useCosmos((s) => s.quality)
-  if (import.meta.env.DEV && new URLSearchParams(location.search).get("lab") === "earth") return <EarthLab />
+  const lab = import.meta.env.DEV ? new URLSearchParams(location.search).get("lab") : null
+  if (lab === "earth") return <EarthLab />
+  if (lab === "points") return <PointsLab />
   return (
     <>
       <Canvas camera={{ position: [0, 0, 30], fov: 50, near: 0.5, far: 1e6 }} gl={{ antialias: quality !== 'low', logarithmicDepthBuffer: true }} dpr={DPR[quality]}>

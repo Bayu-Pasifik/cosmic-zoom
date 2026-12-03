@@ -41,8 +41,8 @@ Item **(blokir)** menunggu keputusan di `PRD.md` §11.
 - [x] T3.2 Skrip `tools/blender/asteroids.py`: 6 varian batu bermesh detail (subdivisi tinggi + displace + kawah), bake normal map, LOD 3 tingkat — 4 jam
 - [x] T3.2b LOD planet: LOD0 ~250 rb, LOD1 ~60 rb, LOD2 ~8 rb (Decimate/remesh), bake relief ke normal map 4K — 3 jam
 - [x] T3.2c Atmosfer: shader scattering Rayleigh + Mie untuk Bumi, Venus, Titan; uji terhadap foto rujukan — 4 jam
-- [ ] T3.3 Skrip `tools/blender/milkyway.py`: Geometry Nodes titik lengan spiral + bulge + ketebalan; ekspor posisi dan warna ke `.bin` lewat Python — 5 jam
-- [ ] T3.4 Skrip `tools/blender/cosmicweb.py` (cadangan, jika Node prosedural kurang bagus) — 3 jam
+- [x] T3.3 Skrip `tools/blender/milkyway.py`: Geometry Nodes titik lengan spiral + bulge + ketebalan; ekspor posisi dan warna ke `.bin` lewat Python — 5 jam
+- [-] T3.4 Skrip `tools/blender/cosmicweb.py` (cadangan) — dibatalkan: jaring kosmik dibuat prosedural di Node (T5.3), kualitasnya cukup
 - [x] T3.5 Model `hero-earth.glb` detail untuk hero (laut, awan, atmosfer rim) — 3 jam
 - [x] T3.6 Ekspor GLB mentah ke `blender/export/`, optimasi `tools/optimize-glb.mjs` ke `public/models/` — 1 jam
 - [x] T3.7 Verifikasi tampilan di `look` (Blender) dan di browser — 1 jam
