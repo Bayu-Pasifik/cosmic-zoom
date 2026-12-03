@@ -128,13 +128,13 @@ Rincian ada di `DESIGN.md` §8 dan `TASKS.md`.
 | Sprite ComfyUI tanpa alpha | Tepi kotak terlihat | Latar hitam murni + additive blending + mask radial di shader |
 | Ruang lingkup melebar | Tidak selesai | MVP 5 dunia, fitur F9 dan dunia tambahan setelah rilis |
 
-## 11. Keputusan Terbuka
+## 11. Keputusan
 
-1. Nama final dan domain (`cosmic-zoom` sementara).
-2. ~~Gaya visual~~ **Diputuskan: fotorealistik, bukan low-poly atau stilisasi** (lihat `DESIGN.md` §1, standar realisme).
-3. Pakai data nyata (HYG, 2MRS) atau prosedural penuh pada MVP? (Usulan: nyata untuk bintang terdekat dan galaksi bernama, prosedural untuk sisanya.)
-4. Tambahkan narasi suara/teks panjang atau cukup kartu ringkas? (Usulan: kartu ringkas.)
-5. Apakah dunia dipecah jadi 6–7 tahap pada rilis 1.1?
+1. **Nama:** `cosmic-zoom` (final untuk MVP; repo `Bayu-Pasifik/cosmic-zoom`).
+2. **Gaya visual:** fotorealistik, bukan low-poly atau stilisasi (lihat `DESIGN.md` §1).
+3. **Data:** campuran. Bintang terdekat dan galaksi bernama memakai data nyata (HYG v3, tabel Messier/Local Group; atribusi di `credits.md`). Jaring kosmik dan bintang latar prosedural.
+4. **Narasi:** kartu ringkas per dunia, tanpa narasi suara.
+5. **Jumlah dunia:** 5 untuk MVP; pemecahan jadi 6-7 tahap di Fase 8.
 
 ## 12. Tonggak
 
