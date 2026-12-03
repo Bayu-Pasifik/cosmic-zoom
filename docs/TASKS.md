@@ -76,7 +76,7 @@ Item **(blokir)** menunggu keputusan di `PRD.md` §11.
 
 - [x] T6.1 Muat font self-host (Fraunces/Instrument Serif, Inter Tight, JetBrains Mono) — 1 jam
 - [x] T6.2 HUD skala lengkap: angka, ekuivalen manusia, batang logaritmik — 3 jam
-- [ ] T6.3 Progress rail klik-lompat, scroll-jump helper — 2 jam
+- [x] T6.3 Progress rail klik-lompat, scroll-jump helper — 2 jam
 - [ ] T6.4 Title card dunia dan panel dunia dengan garis penghubung — 4 jam
 - [ ] T6.5 Penanda "Anda di sini" terproyeksi 3D — 3 jam
 - [ ] T6.6 Label objek hover/tap (F8) — 3 jam

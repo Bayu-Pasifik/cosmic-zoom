@@ -27,7 +27,7 @@ export function locate(p: number): Locator {
   for (let i = 0; i < N; i++) {
     if (x <= DWELL || i === N - 1) return { world: i, phase: 'dwell', t: Math.min(1, x / DWELL), u: 0 }
     x -= DWELL
-    if (x <= TRANS) return { world: i, phase: 'trans', t: 1, u: x / TRANS }
+    if (x < TRANS) return { world: i, phase: 'trans', t: 1, u: x / TRANS }
     x -= TRANS
   }
   return { world: N - 1, phase: 'dwell', t: 1, u: 0 }
@@ -35,7 +35,7 @@ export function locate(p: number): Locator {
 
 /** Awal rentang p (0..1) untuk dwell dunia i, dipakai untuk lompat dari progress rail. */
 export function worldStart(i: number): number {
-  return (i * (DWELL + TRANS)) / TOTAL
+  return (i * (DWELL + TRANS) + (i > 0 ? 0.004 : 0)) / TOTAL // sedikit melewati akhir transisi agar pasti masuk dwell
 }
 
 export const smooth = (a: number, b: number, x: number) => {

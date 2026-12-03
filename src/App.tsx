@@ -3,6 +3,7 @@ import { Experience } from './scenes/Experience'
 import { ScrollLayer } from './ui/ScrollLayer'
 import { Loader } from './ui/Loader'
 import { Hud } from './ui/Hud'
+import { ProgressRail } from './ui/ProgressRail'
 import { TransitionFlash } from './ui/TransitionFlash'
 import { DPR } from './lib/motion'
 import { useCosmos } from './store/useCosmos'
@@ -21,6 +22,7 @@ export default function App() {
       </Canvas>
       <ScrollLayer />
       <Hud />
+      <ProgressRail />
       <TransitionFlash />
       <div className="brand">Cosmic Zoom</div>
       <Loader />
