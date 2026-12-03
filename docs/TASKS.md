@@ -64,7 +64,7 @@ Item **(blokir)** menunggu keputusan di `PRD.md` §11.
 - [x] T5.2 Tabel galaksi bernama (Local Group, Messier terpilih) dan `tools/build-galaxies.mjs` — 3 jam
 - [x] T5.3 `tools/build-web.mjs`: simpul + filamen jaring kosmik prosedural — 3 jam
 - [x] T5.4 Shader `PointCloud` (atenuasi, magnitudo, warna, kedip) — 4 jam
-- [ ] T5.5 Shader `SpriteField` (atlas, additive, mask radial) — 3 jam
+- [x] T5.5 Shader `SpriteField` (atlas, additive, mask radial) — 3 jam
 - [ ] T5.6 Pasang dunia 0: planet GLB dengan `<Detailed>` LOD, atmosfer, bayangan cincin dan gerhana, orbit, sabuk asteroid, Matahari + korona — 8 jam
 - [ ] T5.7 Pasang dunia 1: bintang tetangga, label bintang bernama, heliosfer — 4 jam
 - [ ] T5.8 Pasang dunia 2: cakram Bima Sakti, debu, nebula, penanda "Anda di sini", Awan Magellan — 6 jam
