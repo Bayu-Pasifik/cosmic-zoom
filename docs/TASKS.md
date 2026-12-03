@@ -37,7 +37,7 @@ Item **(blokir)** menunggu keputusan di `PRD.md` §11.
 
 ## Fase 3 — Aset: Blender
 
-- [ ] T3.1 Skrip `tools/blender/solar_bodies.py`: Matahari, 8 planet, Bulan, cincin Saturnus (UV dan material) — 4 jam
+- [x] T3.1 Skrip `tools/blender/solar_bodies.py`: Matahari, 8 planet, Bulan, cincin Saturnus (UV dan material) — 4 jam
 - [ ] T3.2 Skrip `tools/blender/asteroids.py`: 6 varian batu bermesh detail (subdivisi tinggi + displace + kawah), bake normal map, LOD 3 tingkat — 4 jam
 - [ ] T3.2b LOD planet: LOD0 ~250 rb, LOD1 ~60 rb, LOD2 ~8 rb (Decimate/remesh), bake relief ke normal map 4K — 3 jam
 - [ ] T3.2c Atmosfer: shader scattering Rayleigh + Mie untuk Bumi, Venus, Titan; uji terhadap foto rujukan — 4 jam
